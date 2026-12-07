@@ -1,3 +1,7 @@
-# To prevent search engines from seeing the site altogether, uncomment the next two lines:
-# User-Agent: *
-# Disallow: /
+# robots.txt voor api.routezoeker.com
+User-agent: *
+# GPX-bestanden van routes niet crawlen (staan anders als "Gecrawld - niet geïndexeerd" in Search Console)
+Disallow: /uploads/*.gpx$
+Disallow: /uploads/*.GPX$
+# Strapi admin
+Disallow: /admin
