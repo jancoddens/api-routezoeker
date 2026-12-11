@@ -39,8 +39,44 @@
         }
       }
     },
+    "article_type": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "enum": [
+        "toplijst",
+        "gebiedsgids",
+        "reisverhaal",
+        "review",
+        "praktisch"
+      ]
+    },
     "region": {
       "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "province": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::province.province"
+    },
+    "series": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "series_part": {
+      "type": "integer",
       "pluginOptions": {
         "i18n": {
           "localized": true
