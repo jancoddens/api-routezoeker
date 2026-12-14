@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_page_blocks_highlights",
+  "info": {
+    "displayName": "highlights",
+    "icon": "star",
+    "description": "Kaartjes met bezienswaardigheden of themaroutes, elk met foto, korte tekst en de routes die er langs gaan"
+  },
+  "options": {},
+  "attributes": {
+    "heading_level": {
+      "type": "enumeration",
+      "default": "default",
+      "enum": ["default", "h1", "h2", "h3", "h4", "h5", "h6"]
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "anchor": {
+      "type": "string"
+    },
+    "layout": {
+      "type": "enumeration",
+      "default": "featured",
+      "enum": ["featured", "rows"]
+    },
+    "highlight_items": {
+      "type": "component",
+      "component": "page-blocks.highlight-item",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

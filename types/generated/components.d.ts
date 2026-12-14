@@ -132,6 +132,44 @@ export interface PageBlocksHeroBanner extends Struct.ComponentSchema {
   };
 }
 
+export interface PageBlocksHighlightItem extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_highlight_items';
+  info: {
+    displayName: 'highlight_item';
+    icon: 'picture';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    routes: Schema.Attribute.Relation<'oneToMany', 'api::route.route'>;
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface PageBlocksHighlights extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_highlights';
+  info: {
+    description: 'Kaartjes met bezienswaardigheden of themaroutes, elk met foto, korte tekst en de routes die er langs gaan';
+    displayName: 'highlights';
+    icon: 'star';
+  };
+  attributes: {
+    anchor: Schema.Attribute.String;
+    heading_level: Schema.Attribute.Enumeration<
+      ['default', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']
+    > &
+      Schema.Attribute.DefaultTo<'default'>;
+    highlight_items: Schema.Attribute.Component<
+      'page-blocks.highlight-item',
+      true
+    >;
+    intro: Schema.Attribute.Text;
+    layout: Schema.Attribute.Enumeration<['featured', 'rows']> &
+      Schema.Attribute.DefaultTo<'featured'>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface PageBlocksImageCarousel extends Struct.ComponentSchema {
   collectionName: 'components_page_blocks_image_carousels';
   info: {
@@ -672,6 +710,8 @@ declare module '@strapi/strapi' {
       'page-blocks.faq': PageBlocksFaq;
       'page-blocks.faq-item': PageBlocksFaqItem;
       'page-blocks.hero-banner': PageBlocksHeroBanner;
+      'page-blocks.highlight-item': PageBlocksHighlightItem;
+      'page-blocks.highlights': PageBlocksHighlights;
       'page-blocks.image-carousel': PageBlocksImageCarousel;
       'page-blocks.image-gallery': PageBlocksImageGallery;
       'page-blocks.image-text': PageBlocksImageText;

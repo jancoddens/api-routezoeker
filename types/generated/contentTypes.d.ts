@@ -1205,6 +1205,7 @@ export interface ApiLocationThemePageLocationThemePage
     content: Schema.Attribute.DynamicZone<
       [
         'page-blocks.text-section',
+        'page-blocks.highlights',
         'page-blocks.quote',
         'page-blocks.image-text',
         'page-blocks.image-gallery',

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_page_blocks_highlight_items",
+  "info": {
+    "displayName": "highlight_item",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "routes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::route.route"
+    }
+  },
+  "config": {}
+}
