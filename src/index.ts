@@ -272,9 +272,19 @@ const PARTNER_DASHBOARD_ACTIONS = [
 
 // Reviews: aangemelde gebruikers mogen een review indienen, iedereen mag de
 // goedgekeurde reviews van een route lezen.
+// Trainingsschema's: iedereen mag ze lezen (de front haalt ze op voor /trainingsschemas).
 const ROLE_ACTIONS: Record<string, string[]> = {
-  authenticated: ['api::review.review.submitMe', 'api::review.review.listFor'],
-  public: ['api::review.review.listFor'],
+  authenticated: [
+    'api::review.review.submitMe',
+    'api::review.review.listFor',
+    'api::training-plan.training-plan.find',
+    'api::training-plan.training-plan.findOne',
+  ],
+  public: [
+    'api::review.review.listFor',
+    'api::training-plan.training-plan.find',
+    'api::training-plan.training-plan.findOne',
+  ],
 };
 
 const ensureReviewPermissions = async (strapi: Core.Strapi) => {

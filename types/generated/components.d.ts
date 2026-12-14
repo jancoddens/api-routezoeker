@@ -699,6 +699,39 @@ export interface SharedAddress extends Struct.ComponentSchema {
   };
 }
 
+export interface TrainingSession extends Struct.ComponentSchema {
+  collectionName: 'components_training_sessions';
+  info: {
+    description: 'E\u00E9n training: dag, soort en afstand in km';
+    displayName: 'Training';
+  };
+  attributes: {
+    day: Schema.Attribute.Enumeration<
+      ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo']
+    > &
+      Schema.Attribute.Required;
+    kind: Schema.Attribute.Enumeration<
+      ['kort', 'tempo', 'heuvel', 'lang', 'doel']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'kort'>;
+    km: Schema.Attribute.Decimal & Schema.Attribute.Required;
+  };
+}
+
+export interface TrainingWeek extends Struct.ComponentSchema {
+  collectionName: 'components_training_weeks';
+  info: {
+    description: 'E\u00E9n week van een trainingsschema';
+    displayName: 'Trainingsweek';
+  };
+  attributes: {
+    note: Schema.Attribute.String;
+    rest: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    sessions: Schema.Attribute.Component<'training.session', true>;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -741,6 +774,8 @@ declare module '@strapi/strapi' {
       'route.route-start-location': RouteRouteStartLocation;
       'route.route-waypoints': RouteRouteWaypoints;
       'shared.address': SharedAddress;
+      'training.session': TrainingSession;
+      'training.week': TrainingWeek;
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_training_weeks",
+  "info": {
+    "displayName": "Trainingsweek",
+    "description": "Eén week van een trainingsschema"
+  },
+  "options": {},
+  "attributes": {
+    "note": {
+      "type": "string"
+    },
+    "rest": {
+      "type": "boolean",
+      "default": false
+    },
+    "sessions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "training.session"
+    }
+  },
+  "config": {}
+}

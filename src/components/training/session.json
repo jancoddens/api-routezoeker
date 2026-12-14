@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_training_sessions",
+  "info": {
+    "displayName": "Training",
+    "description": "Eén training: dag, soort en afstand in km"
+  },
+  "options": {},
+  "attributes": {
+    "day": {
+      "type": "enumeration",
+      "enum": ["ma", "di", "wo", "do", "vr", "za", "zo"],
+      "required": true
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": ["kort", "tempo", "heuvel", "lang", "doel"],
+      "default": "kort",
+      "required": true
+    },
+    "km": {
+      "type": "decimal",
+      "required": true
+    }
+  },
+  "config": {}
+}

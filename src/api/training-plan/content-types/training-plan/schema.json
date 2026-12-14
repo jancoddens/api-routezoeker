@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "training_plans",
+  "info": {
+    "singularName": "training-plan",
+    "pluralName": "training-plans",
+    "displayName": "Trainingsschema",
+    "description": "Trainingsschema's voor /trainingsschemas. Elke week heeft trainingen (dag, soort, km); geef elke week evenveel trainingen, anders werken eigen trainingsdagen niet. De laatste training is meestal de doeltocht (soort 'doel')."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "mode": {
+      "type": "enumeration",
+      "enum": ["wandelen", "fietsen"],
+      "default": "wandelen",
+      "required": true
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": ["Beginner", "Gemiddeld", "Gevorderd"],
+      "default": "Gemiddeld",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "frequency": {
+      "type": "string"
+    },
+    "hours_per_week": {
+      "type": "string"
+    },
+    "tips": {
+      "type": "text"
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0
+    },
+    "weeks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "training.week"
+    }
+  }
+}

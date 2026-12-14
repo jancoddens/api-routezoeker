@@ -3026,6 +3026,51 @@ export interface ApiThemeTheme extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiTrainingPlanTrainingPlan
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'training_plans';
+  info: {
+    description: "Trainingsschema's voor /trainingsschemas. Elke week heeft trainingen (dag, soort, km); geef elke week evenveel trainingen, anders werken eigen trainingsdagen niet. De laatste training is meestal de doeltocht (soort 'doel').";
+    displayName: 'Trainingsschema';
+    pluralName: 'training-plans';
+    singularName: 'training-plan';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    frequency: Schema.Attribute.String;
+    hours_per_week: Schema.Attribute.String;
+    level: Schema.Attribute.Enumeration<
+      ['Beginner', 'Gemiddeld', 'Gevorderd']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Gemiddeld'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::training-plan.training-plan'
+    > &
+      Schema.Attribute.Private;
+    mode: Schema.Attribute.Enumeration<['wandelen', 'fietsen']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'wandelen'>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    sort_order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    summary: Schema.Attribute.Text;
+    tips: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    weeks: Schema.Attribute.Component<'training.week', true>;
+  };
+}
+
 export interface ApiTransactionTransaction extends Struct.CollectionTypeSchema {
   collectionName: 'transactions';
   info: {
@@ -3659,6 +3704,7 @@ declare module '@strapi/strapi' {
       'api::route.route': ApiRouteRoute;
       'api::tag.tag': ApiTagTag;
       'api::theme.theme': ApiThemeTheme;
+      'api::training-plan.training-plan': ApiTrainingPlanTrainingPlan;
       'api::transaction.transaction': ApiTransactionTransaction;
       'api::user-profile.user-profile': ApiUserProfileUserProfile;
       'plugin::content-releases.release': PluginContentReleasesRelease;

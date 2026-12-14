@@ -1,0 +1,2010 @@
+[
+  {
+    "title": "Wandelen: van 5 naar 10 km",
+    "slug": "wandelen-5-naar-10-km",
+    "mode": "wandelen",
+    "level": "Beginner",
+    "summary": "Voor wie (opnieuw) begint met wandelen.",
+    "frequency": "3 trainingen per week",
+    "hours_per_week": "± 2 uur per week",
+    "tips": "Wandel de korte trainingen op een stevig tempo (± 5,5 km/u).\nDe lange tocht mag rustig: je moet nog kunnen praten.\nLaat minstens één rustdag tussen twee trainingen.\nTest je schoenen, sokken en rugzak op de lange tochten.",
+    "sort_order": 10,
+    "weeks": [
+      {
+        "note": "Rustig starten",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 3
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 5
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 3
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 6
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 7
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 3
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 5
+          }
+        ]
+      },
+      {
+        "note": "Eerste tocht van 8 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 8
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 10 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 4
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Wandelen naar 20 km",
+    "slug": "wandelen-naar-20-km",
+    "mode": "wandelen",
+    "level": "Gemiddeld",
+    "summary": "Klaar voor een lange dagtocht of een wandelzoektocht.",
+    "frequency": "3 trainingen per week",
+    "hours_per_week": "± 3 uur per week",
+    "tips": "Wandel de korte trainingen op een stevig tempo (± 5,5 km/u).\nDe lange tocht mag rustig: je moet nog kunnen praten.\nLaat minstens één rustdag tussen twee trainingen.\nTest je schoenen, sokken en rugzak op de lange tochten.",
+    "sort_order": 20,
+    "weeks": [
+      {
+        "note": "Rustig starten",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 8
+          }
+        ]
+      },
+      {
+        "note": "Iets langer wandelen",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 10
+          }
+        ]
+      },
+      {
+        "note": "Eerste tocht boven 10 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 12
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 9
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 13
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 15
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 17
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 20 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Een wandelmarathon (42 km)",
+    "slug": "wandelmarathon-42-km",
+    "mode": "wandelen",
+    "level": "Gevorderd",
+    "summary": "Opbouw met lange tochten in het weekend.",
+    "frequency": "3 trainingen per week",
+    "hours_per_week": "4 à 6 uur per week",
+    "tips": "Wandel de korte trainingen op een stevig tempo (± 5,5 km/u).\nDe lange tocht mag rustig: je moet nog kunnen praten.\nLaat minstens één rustdag tussen twee trainingen.\nTest je schoenen, sokken en rugzak op de lange tochten.",
+    "sort_order": 30,
+    "weeks": [
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 12
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 14
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 16
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 13
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 18
+          }
+        ]
+      },
+      {
+        "note": "Een halve marathon",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 21
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 9
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 24
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 19
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 27
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 30
+          }
+        ]
+      },
+      {
+        "note": "Afbouwen",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 24
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 42 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 42
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Naar een 100 km-tocht",
+    "slug": "wandelen-naar-100-km",
+    "mode": "wandelen",
+    "level": "Gevorderd",
+    "summary": "Voor een 100 km-wandeling, met heel lange tochten op het einde.",
+    "frequency": "4 trainingen per week",
+    "hours_per_week": "5 à 10 uur per week",
+    "tips": "Wandel de korte trainingen op een stevig tempo (± 5,5 km/u).\nDe lange tocht mag rustig: je moet nog kunnen praten.\nLaat minstens één rustdag tussen twee trainingen.\nTest je schoenen, sokken en rugzak op de lange tochten.\nOefen in de laatste weken ook een tocht in het donker, met lamp en reflecterende kledij.",
+    "sort_order": 40,
+    "weeks": [
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 6
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 15
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 18
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 7
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 20
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 16
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 22
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 25
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 9
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 28
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 22
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 30
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 32
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 9
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 35
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 7
+          },
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 28
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 9
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 38
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 10
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 10
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 40
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 10
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 12
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 45
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 35
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 10
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 12
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 50
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 10
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 12
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 55
+          }
+        ]
+      },
+      {
+        "note": "Afbouwen",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 8
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 8
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 30
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 100 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 6
+          },
+          {
+            "day": "wo",
+            "kind": "tempo",
+            "km": 6
+          },
+          {
+            "day": "vr",
+            "kind": "kort",
+            "km": 5
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Fietsen naar 50 km",
+    "slug": "fietsen-naar-50-km",
+    "mode": "fietsen",
+    "level": "Beginner",
+    "summary": "Rustig opbouwen op vlakke routes.",
+    "frequency": "2 ritten per week",
+    "hours_per_week": "± 2 à 3 uur per week",
+    "tips": "Rijd de korte ritten iets sneller dan je normale tempo.\nEet en drink onderweg al vanaf de eerste uur, niet pas als je honger hebt.\nControleer je banden en remmen voor elke lange rit.\nGebruik de rustweek echt om te herstellen.",
+    "sort_order": 50,
+    "weeks": [
+      {
+        "note": "Rustig starten",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 15
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 20
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 15
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 25
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 20
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 30
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 15
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 25
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 20
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 40
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 50 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "wo",
+            "kind": "kort",
+            "km": 20
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Fietsen naar 100 km",
+    "slug": "fietsen-naar-100-km",
+    "mode": "fietsen",
+    "level": "Gemiddeld",
+    "summary": "Je eerste honderd, met een lange rit in het weekend.",
+    "frequency": "3 ritten per week",
+    "hours_per_week": "4 à 6 uur per week",
+    "tips": "Rijd de korte ritten iets sneller dan je normale tempo.\nEet en drink onderweg al vanaf de eerste uur, niet pas als je honger hebt.\nControleer je banden en remmen voor elke lange rit.\nGebruik de rustweek echt om te herstellen.",
+    "sort_order": 60,
+    "weeks": [
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 40
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 45
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 55
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 45
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 60
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 70
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 40
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 80
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 65
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 40
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 85
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 100 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Heuvels en hellingen",
+    "slug": "fietsen-heuvels-en-hellingen",
+    "mode": "fietsen",
+    "level": "Gemiddeld",
+    "summary": "Meer hoogtemeters en langere ritten, bv. richting Vlaamse Ardennen.",
+    "frequency": "3 ritten per week",
+    "hours_per_week": "4 à 6 uur per week",
+    "tips": "Rijd de korte ritten iets sneller dan je normale tempo.\nEet en drink onderweg al vanaf de eerste uur, niet pas als je honger hebt.\nControleer je banden en remmen voor elke lange rit.\nGebruik de rustweek echt om te herstellen.\nSchakel tijdig terug vóór een helling en blijf zitten zolang het kan.",
+    "sort_order": 70,
+    "weeks": [
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 35
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 40
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 45
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 40
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 50
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 40
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 55
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 40
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 60
+          }
+        ]
+      },
+      {
+        "note": "Doelweek",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "heuvel",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Een cyclo van 150 km",
+    "slug": "fietsen-cyclo-150-km",
+    "mode": "fietsen",
+    "level": "Gevorderd",
+    "summary": "Voor een toertocht of cyclo met bevoorrading.",
+    "frequency": "3 à 4 ritten per week",
+    "hours_per_week": "6 à 9 uur per week",
+    "tips": "Rijd de korte ritten iets sneller dan je normale tempo.\nEet en drink onderweg al vanaf de eerste uur, niet pas als je honger hebt.\nControleer je banden en remmen voor elke lange rit.\nGebruik de rustweek echt om te herstellen.",
+    "sort_order": 80,
+    "weeks": [
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 35
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 60
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 40
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 70
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 40
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 80
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 65
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 45
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 90
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 40
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 45
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 100
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 40
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 50
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 110
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 25
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 90
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 40
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 50
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 120
+          }
+        ]
+      },
+      {
+        "note": null,
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 45
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 50
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 130
+          }
+        ]
+      },
+      {
+        "note": "Rustweek: korter en rustiger, om te herstellen",
+        "rest": true,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "kort",
+            "km": 40
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 110
+          }
+        ]
+      },
+      {
+        "note": "Langste training",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 45
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 50
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 140
+          }
+        ]
+      },
+      {
+        "note": "Afbouwen",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 35
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 40
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "zo",
+            "kind": "lang",
+            "km": 100
+          }
+        ]
+      },
+      {
+        "note": "Doelweek: 150 km",
+        "rest": false,
+        "sessions": [
+          {
+            "day": "di",
+            "kind": "kort",
+            "km": 30
+          },
+          {
+            "day": "do",
+            "kind": "tempo",
+            "km": 30
+          },
+          {
+            "day": "za",
+            "kind": "kort",
+            "km": 20
+          },
+          {
+            "day": "zo",
+            "kind": "doel",
+            "km": 150
+          }
+        ]
+      }
+    ]
+  }
+]
