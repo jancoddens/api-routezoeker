@@ -9,6 +9,7 @@ const config: Core.Config.Middlewares = [
   'strapi::query',
   'strapi::body',
   'global::block-test-emails',
+  'global::noindex-downloads',
   'strapi::session',
   'strapi::favicon',
   'strapi::public',
