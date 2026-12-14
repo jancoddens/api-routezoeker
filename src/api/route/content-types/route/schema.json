@@ -290,6 +290,14 @@
         }
       }
     },
+    "last_verified": {
+      "type": "date",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "gpx_downloads": {
       "type": "integer",
       "pluginOptions": {

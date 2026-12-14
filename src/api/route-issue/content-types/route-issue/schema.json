@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "route_issues",
+  "info": {
+    "singularName": "route-issue",
+    "pluralName": "route-issues",
+    "displayName": "Routeprobleem",
+    "description": "Problemen die bezoekers melden op een route (afgesloten pad, bewegwijzering, ...). Nieuwe meldingen staan op 'pending' en zijn niet zichtbaar. Zet op 'open' om ze op de routepagina te tonen, op 'resolved' als het opgelost is (blijft 60 dagen zichtbaar als opgelost), of op 'rejected' om te verbergen."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "issue_status": {
+      "type": "enumeration",
+      "enum": ["pending", "open", "resolved", "rejected"],
+      "default": "pending",
+      "required": true
+    },
+    "route": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::route.route"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["afgesloten", "onbegaanbaar", "bewegwijzering", "werken", "gevaarlijk", "routefout", "andere"],
+      "default": "andere",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 1000
+    },
+    "observed_on": {
+      "type": "date"
+    },
+    "reporter_name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "reporter_email": {
+      "type": "email",
+      "private": true
+    },
+    "resolved_on": {
+      "type": "date"
+    },
+    "moderation_note": {
+      "type": "text",
+      "private": true
+    }
+  }
+}

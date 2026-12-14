@@ -2564,6 +2564,65 @@ export interface ApiRouteHorecaRouteHoreca extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRouteIssueRouteIssue extends Struct.CollectionTypeSchema {
+  collectionName: 'route_issues';
+  info: {
+    description: "Problemen die bezoekers melden op een route (afgesloten pad, bewegwijzering, ...). Nieuwe meldingen staan op 'pending' en zijn niet zichtbaar. Zet op 'open' om ze op de routepagina te tonen, op 'resolved' als het opgelost is (blijft 60 dagen zichtbaar als opgelost), of op 'rejected' om te verbergen.";
+    displayName: 'Routeprobleem';
+    pluralName: 'route-issues';
+    singularName: 'route-issue';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    category: Schema.Attribute.Enumeration<
+      [
+        'afgesloten',
+        'onbegaanbaar',
+        'bewegwijzering',
+        'werken',
+        'gevaarlijk',
+        'routefout',
+        'andere',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'andere'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 1000;
+      }>;
+    issue_status: Schema.Attribute.Enumeration<
+      ['pending', 'open', 'resolved', 'rejected']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::route-issue.route-issue'
+    > &
+      Schema.Attribute.Private;
+    moderation_note: Schema.Attribute.Text & Schema.Attribute.Private;
+    observed_on: Schema.Attribute.Date;
+    publishedAt: Schema.Attribute.DateTime;
+    reporter_email: Schema.Attribute.Email & Schema.Attribute.Private;
+    reporter_name: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    resolved_on: Schema.Attribute.Date;
+    route: Schema.Attribute.Relation<'manyToOne', 'api::route.route'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiRouteTypeRouteType extends Struct.CollectionTypeSchema {
   collectionName: 'route_types';
   info: {
@@ -2702,6 +2761,12 @@ export interface ApiRouteRoute extends Struct.CollectionTypeSchema {
         };
       }>;
     knooppunten_afstand: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    last_verified: Schema.Attribute.Date &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -3588,6 +3653,7 @@ declare module '@strapi/strapi' {
       'api::region.region': ApiRegionRegion;
       'api::review.review': ApiReviewReview;
       'api::route-horeca.route-horeca': ApiRouteHorecaRouteHoreca;
+      'api::route-issue.route-issue': ApiRouteIssueRouteIssue;
       'api::route-type.route-type': ApiRouteTypeRouteType;
       'api::route.route': ApiRouteRoute;
       'api::tag.tag': ApiTagTag;
