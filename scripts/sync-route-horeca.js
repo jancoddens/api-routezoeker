@@ -184,6 +184,12 @@ const normalizeWebsite = (value) => {
   }
 };
 
+// Zaken die in OpenStreetMap nog open staan maar gesloten zijn (OSM-id zoals in de
+// horecadata). Dezelfde lijst staat in de front: src/lib/route-horeca.ts.
+const CLOSED_OSM_IDS = new Set([
+  'n2291029302', // Vosselaarke, Vosselare (dec 2026)
+]);
+
 const isClosed = (tags) =>
   tags.access === 'private' ||
   String(tags.opening_hours || '').trim() === 'off' ||
@@ -196,6 +202,7 @@ const toPlace = (element) => {
   const lat = element.lat ?? element.center?.lat;
   const lng = element.lon ?? element.center?.lon;
   if (!KINDS.includes(kind) || !name || isClosed(tags)) return null;
+  if (CLOSED_OSM_IDS.has(`${element.type[0]}${element.id}`)) return null;
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
   const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
   const city = tags['addr:city'] || tags['addr:place'];
