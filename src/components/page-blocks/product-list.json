@@ -1,0 +1,74 @@
+{
+  "collectionName": "components_page_blocks_product_lists",
+  "info": {
+    "displayName": "product_list",
+    "description": "Toplijst met producten (bv. boeken): filterknoppen, toptips, vergelijkingstabel, genummerde kaarten en eervolle vermeldingen"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Onze toplijst"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "shop_name": {
+      "type": "string",
+      "default": "bol"
+    },
+    "show_filters": {
+      "type": "boolean",
+      "default": true
+    },
+    "filter_label": {
+      "type": "string",
+      "default": "Ik zoek…"
+    },
+    "picks_title": {
+      "type": "string"
+    },
+    "picks_note": {
+      "type": "string"
+    },
+    "show_table": {
+      "type": "boolean",
+      "default": true
+    },
+    "table_title": {
+      "type": "string",
+      "default": "Snel kiezen"
+    },
+    "table_name_label": {
+      "type": "string",
+      "default": "Product"
+    },
+    "table_type_label": {
+      "type": "string",
+      "default": "Soort"
+    },
+    "table_for_label": {
+      "type": "string",
+      "default": "Ideaal voor"
+    },
+    "newsletter_after": {
+      "type": "integer"
+    },
+    "newsletter_title": {
+      "type": "string"
+    },
+    "newsletter_text": {
+      "type": "text"
+    },
+    "mentions_title": {
+      "type": "string",
+      "default": "Nog meer tips"
+    },
+    "products": {
+      "type": "component",
+      "component": "page-blocks.product-list-item",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_page_blocks_link_cards",
+  "info": {
+    "displayName": "link_cards",
+    "description": "Rij fotokaarten met een link (bv. naar routes of pagina's op Routezoeker)"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "link_items": {
+      "type": "component",
+      "component": "page-blocks.link-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

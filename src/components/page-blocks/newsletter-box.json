@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_page_blocks_newsletter_boxes",
+  "info": {
+    "displayName": "newsletter_box",
+    "description": "Donker inschrijfblok voor de nieuwsbrief"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Elke maand nieuwe routes in je mailbox"
+    },
+    "text": {
+      "type": "text"
+    },
+    "button_label": {
+      "type": "string",
+      "default": "Schrijf me in"
+    }
+  },
+  "config": {}
+}

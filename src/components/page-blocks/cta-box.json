@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_page_blocks_cta_boxes",
+  "info": {
+    "displayName": "cta_box",
+    "description": "Gekleurd kader met titel, tekst en knoppen"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "blocks"
+    },
+    "buttons": {
+      "type": "component",
+      "component": "page-blocks.cta-button",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

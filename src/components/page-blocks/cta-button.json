@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_page_blocks_cta_buttons",
+  "info": {
+    "displayName": "cta_button",
+    "description": "Knop met tekst en link; vink affiliate aan voor winkellinks"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "affiliate": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

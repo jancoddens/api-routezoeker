@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_page_blocks_link_card_items",
+  "info": {
+    "displayName": "link_card",
+    "description": "Fotokaart met titel en link"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

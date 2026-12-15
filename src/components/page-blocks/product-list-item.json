@@ -1,0 +1,79 @@
+{
+  "collectionName": "components_page_blocks_product_list_items",
+  "info": {
+    "displayName": "product_list_item",
+    "description": "Eén product in een toplijst"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "name_suffix": {
+      "type": "string"
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "highlight": {
+      "type": "boolean",
+      "default": false
+    },
+    "description": {
+      "type": "text"
+    },
+    "for_who": {
+      "type": "text"
+    },
+    "ideal_for": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "text"
+    },
+    "filters": {
+      "type": "text"
+    },
+    "url": {
+      "type": "string"
+    },
+    "button_label": {
+      "type": "string"
+    },
+    "link_label": {
+      "type": "string"
+    },
+    "link_url": {
+      "type": "string"
+    },
+    "is_pick": {
+      "type": "boolean",
+      "default": false
+    },
+    "pick_label": {
+      "type": "string"
+    },
+    "pick_text": {
+      "type": "text"
+    },
+    "is_mention": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

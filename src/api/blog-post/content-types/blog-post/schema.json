@@ -39,6 +39,27 @@
         }
       }
     },
+    "layout": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "enum": [
+        "standaard",
+        "gids"
+      ],
+      "default": "standaard"
+    },
+    "affiliate_disclosure": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "article_type": {
       "type": "enumeration",
       "pluginOptions": {
@@ -159,7 +180,11 @@
         "page-blocks.product-card",
         "page-blocks.photo-carousel",
         "page-blocks.route-block",
-        "page-blocks.node-planner"
+        "page-blocks.node-planner",
+        "page-blocks.product-list",
+        "page-blocks.newsletter-box",
+        "page-blocks.cta-box",
+        "page-blocks.link-cards"
       ]
     }
   }
