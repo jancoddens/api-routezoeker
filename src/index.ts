@@ -279,6 +279,8 @@ const ROLE_ACTIONS: Record<string, string[]> = {
     'api::review.review.listFor',
     'api::training-plan.training-plan.find',
     'api::training-plan.training-plan.findOne',
+    // Dagboek: eigen foto's en GPX opladen.
+    'api::journal-file.journal-file.upload',
   ],
   public: [
     'api::review.review.listFor',
