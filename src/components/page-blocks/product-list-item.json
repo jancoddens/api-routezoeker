@@ -54,6 +54,15 @@
     "button_label": {
       "type": "string"
     },
+    "shop_name": {
+      "type": "string"
+    },
+    "url_alt": {
+      "type": "string"
+    },
+    "shop_name_alt": {
+      "type": "string"
+    },
     "link_label": {
       "type": "string"
     },
