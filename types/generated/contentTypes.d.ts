@@ -2529,6 +2529,44 @@ export interface ApiReviewReview extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRouteCharacterRouteCharacter
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'route_characters';
+  info: {
+    description: 'Vooraf berekende kenmerken per route (inspanning, hoogte, ondergrond, labels). Wordt gevuld door scripts/sync-route-character.js; niet met de hand aanpassen.';
+    displayName: 'Route kenmerken';
+    pluralName: 'route-characters';
+    singularName: 'route-character';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    computed_at: Schema.Attribute.DateTime;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    data: Schema.Attribute.JSON;
+    effort_score: Schema.Attribute.Integer;
+    gpx_url: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::route-character.route-character'
+    > &
+      Schema.Attribute.Private;
+    mode: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    route_document_id: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    route_title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiRouteHorecaRouteHoreca extends Struct.CollectionTypeSchema {
   collectionName: 'route_horecas';
   info: {
@@ -3698,6 +3736,7 @@ declare module '@strapi/strapi' {
       'api::province.province': ApiProvinceProvince;
       'api::region.region': ApiRegionRegion;
       'api::review.review': ApiReviewReview;
+      'api::route-character.route-character': ApiRouteCharacterRouteCharacter;
       'api::route-horeca.route-horeca': ApiRouteHorecaRouteHoreca;
       'api::route-issue.route-issue': ApiRouteIssueRouteIssue;
       'api::route-type.route-type': ApiRouteTypeRouteType;
