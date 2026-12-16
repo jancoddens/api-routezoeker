@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_page_blocks_winners_tables",
+  "info": {
+    "displayName": "winners_table",
+    "description": "Tabel met winnaars per jaar (bv. Wandelroute van het Jaar), met links naar de route op Routezoeker"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "empty_link_label": {
+      "type": "string",
+      "default": "Binnenkort"
+    },
+    "rows": {
+      "type": "component",
+      "component": "page-blocks.winners-row",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

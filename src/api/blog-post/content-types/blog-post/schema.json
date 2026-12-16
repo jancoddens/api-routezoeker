@@ -184,7 +184,8 @@
         "page-blocks.product-list",
         "page-blocks.newsletter-box",
         "page-blocks.cta-box",
-        "page-blocks.link-cards"
+        "page-blocks.link-cards",
+        "page-blocks.winners-table"
       ]
     }
   }

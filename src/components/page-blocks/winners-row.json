@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_page_blocks_winners_rows",
+  "info": {
+    "displayName": "winners_row"
+  },
+  "options": {},
+  "attributes": {
+    "year": {
+      "type": "integer",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "length": {
+      "type": "string"
+    },
+    "link_label": {
+      "type": "string"
+    },
+    "link_url": {
+      "type": "string"
+    },
+    "link2_label": {
+      "type": "string"
+    },
+    "link2_url": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
