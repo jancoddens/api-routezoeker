@@ -27,6 +27,19 @@ import {
 const MAX_BBOX_LNG_SPAN = 0.6;
 const MAX_BBOX_LAT_SPAN = 0.4;
 
+/** Aandeel onverhard van een verbinding (0..1), of null als het wegdek onbekend is. */
+const unpavedShare = (runs: Array<[number, number, number]> | null | undefined): number | null => {
+  if (!runs || !runs.length) return null;
+  let known = 0;
+  let unpaved = 0;
+  for (const [from, to, code] of runs) {
+    if (code === -1) continue;
+    known += to - from;
+    if (code === 0) unpaved += to - from;
+  }
+  return known > 0 ? Math.round((unpaved / known) * 100) / 100 : null;
+};
+
 const nodeTuple = (node: PlannerNode) => [node.id, node.n, node.lat, node.lng, node.v ? 1 : 0];
 
 const getGraph = (strapi: Core.Strapi): Promise<PlannerGraph> =>
@@ -63,7 +76,16 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       mode,
       truncated: result.truncated,
       nodes: result.nodes.map(nodeTuple),
-      edges: result.edges.map((edge) => [edge.id, edge.a, edge.b, edge.km, edge.coords, edge.v ? 1 : 0]),
+      // [id, a, b, km, coords, virtueel, aandeel onverhard 0..1 | null (onbekend)]
+      edges: result.edges.map((edge) => [
+        edge.id,
+        edge.a,
+        edge.b,
+        edge.km,
+        edge.coords,
+        edge.v ? 1 : 0,
+        unpavedShare(edge.s),
+      ]),
     };
   },
 
