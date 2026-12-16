@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "route_characters",
+  "info": {
+    "singularName": "route-character",
+    "pluralName": "route-characters",
+    "displayName": "Route kenmerken",
+    "description": "Vooraf berekende kenmerken per route (inspanning, hoogte, ondergrond, labels). Wordt gevuld door scripts/sync-route-character.js; niet met de hand aanpassen."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "route_document_id": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "route_title": {
+      "type": "string"
+    },
+    "gpx_url": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "effort_score": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "json"
+    },
+    "computed_at": {
+      "type": "datetime"
+    }
+  }
+}
