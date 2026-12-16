@@ -79,6 +79,32 @@ export interface PageBlocksCarouselItem extends Struct.ComponentSchema {
   };
 }
 
+export interface PageBlocksCtaBox extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_cta_boxes';
+  info: {
+    description: 'Gekleurd kader met titel, tekst en knoppen';
+    displayName: 'cta_box';
+  };
+  attributes: {
+    buttons: Schema.Attribute.Component<'page-blocks.cta-button', true>;
+    content: Schema.Attribute.Blocks;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface PageBlocksCtaButton extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_cta_buttons';
+  info: {
+    description: 'Knop met tekst en link; vink affiliate aan voor winkellinks';
+    displayName: 'cta_button';
+  };
+  attributes: {
+    affiliate: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface PageBlocksFaq extends Struct.ComponentSchema {
   collectionName: 'components_page_blocks_faqs';
   info: {
@@ -226,6 +252,32 @@ export interface PageBlocksImageText extends Struct.ComponentSchema {
   };
 }
 
+export interface PageBlocksLinkCard extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_link_card_items';
+  info: {
+    description: 'Fotokaart met titel en link';
+    displayName: 'link_card';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    text: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface PageBlocksLinkCards extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_link_cards';
+  info: {
+    description: "Rij fotokaarten met een link (bv. naar routes of pagina's op Routezoeker)";
+    displayName: 'link_cards';
+  };
+  attributes: {
+    link_items: Schema.Attribute.Component<'page-blocks.link-card', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface PageBlocksList extends Struct.ComponentSchema {
   collectionName: 'components_page_blocks_lists';
   info: {
@@ -240,6 +292,21 @@ export interface PageBlocksList extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'default'>;
     type: Schema.Attribute.Enumeration<['list', 'map', 'ol']> &
       Schema.Attribute.DefaultTo<'list'>;
+  };
+}
+
+export interface PageBlocksNewsletterBox extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_newsletter_boxes';
+  info: {
+    description: 'Donker inschrijfblok voor de nieuwsbrief';
+    displayName: 'newsletter_box';
+  };
+  attributes: {
+    button_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Schrijf me in'>;
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Elke maand nieuwe routes in je mailbox'>;
   };
 }
 
@@ -306,6 +373,73 @@ export interface PageBlocksProductCard extends Struct.ComponentSchema {
     name: Schema.Attribute.String & Schema.Attribute.Required;
     price: Schema.Attribute.String;
     url: Schema.Attribute.String;
+  };
+}
+
+export interface PageBlocksProductList extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_product_lists';
+  info: {
+    description: 'Toplijst met producten (bv. boeken): filterknoppen, toptips, vergelijkingstabel, genummerde kaarten en eervolle vermeldingen';
+    displayName: 'product_list';
+  };
+  attributes: {
+    filter_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Ik zoek\u2026'>;
+    intro: Schema.Attribute.Text;
+    mentions_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Nog meer tips'>;
+    newsletter_after: Schema.Attribute.Integer;
+    newsletter_text: Schema.Attribute.Text;
+    newsletter_title: Schema.Attribute.String;
+    picks_note: Schema.Attribute.String;
+    picks_title: Schema.Attribute.String;
+    products: Schema.Attribute.Component<'page-blocks.product-list-item', true>;
+    shop_name: Schema.Attribute.String & Schema.Attribute.DefaultTo<'bol'>;
+    show_filters: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    show_table: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    table_for_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Ideaal voor'>;
+    table_name_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Product'>;
+    table_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Snel kiezen'>;
+    table_type_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Soort'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Onze toplijst'>;
+  };
+}
+
+export interface PageBlocksProductListItem extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_product_list_items';
+  info: {
+    description: 'E\u00E9n product in een toplijst';
+    displayName: 'product_list_item';
+  };
+  attributes: {
+    badge: Schema.Attribute.String;
+    button_label: Schema.Attribute.String;
+    category: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    filters: Schema.Attribute.Text;
+    for_who: Schema.Attribute.Text;
+    highlight: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    ideal_for: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    is_mention: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    is_pick: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    link_label: Schema.Attribute.String;
+    link_url: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    name_suffix: Schema.Attribute.String;
+    pick_label: Schema.Attribute.String;
+    pick_text: Schema.Attribute.Text;
+    shop_name: Schema.Attribute.String;
+    shop_name_alt: Schema.Attribute.String;
+    short_name: Schema.Attribute.String;
+    tags: Schema.Attribute.Text;
+    url: Schema.Attribute.String;
+    url_alt: Schema.Attribute.String;
   };
 }
 
@@ -548,6 +682,39 @@ export interface PageBlocksVideoEmbed extends Struct.ComponentSchema {
   };
 }
 
+export interface PageBlocksWinnersRow extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_winners_rows';
+  info: {
+    displayName: 'winners_row';
+  };
+  attributes: {
+    country: Schema.Attribute.String;
+    length: Schema.Attribute.String;
+    link_label: Schema.Attribute.String;
+    link_url: Schema.Attribute.String;
+    link2_label: Schema.Attribute.String;
+    link2_url: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    subtitle: Schema.Attribute.String;
+    year: Schema.Attribute.Integer & Schema.Attribute.Required;
+  };
+}
+
+export interface PageBlocksWinnersTable extends Struct.ComponentSchema {
+  collectionName: 'components_page_blocks_winners_tables';
+  info: {
+    description: 'Tabel met winnaars per jaar (bv. Wandelroute van het Jaar), met links naar de route op Routezoeker';
+    displayName: 'winners_table';
+  };
+  attributes: {
+    empty_link_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Binnenkort'>;
+    intro: Schema.Attribute.Text;
+    rows: Schema.Attribute.Component<'page-blocks.winners-row', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface PartnerOpeningHours extends Struct.ComponentSchema {
   collectionName: 'components_partner_opening_hours';
   info: {
@@ -740,6 +907,8 @@ declare module '@strapi/strapi' {
       'page-blocks.article-grid': PageBlocksArticleGrid;
       'page-blocks.cards': PageBlocksCards;
       'page-blocks.carousel-item': PageBlocksCarouselItem;
+      'page-blocks.cta-box': PageBlocksCtaBox;
+      'page-blocks.cta-button': PageBlocksCtaButton;
       'page-blocks.faq': PageBlocksFaq;
       'page-blocks.faq-item': PageBlocksFaqItem;
       'page-blocks.hero-banner': PageBlocksHeroBanner;
@@ -748,11 +917,16 @@ declare module '@strapi/strapi' {
       'page-blocks.image-carousel': PageBlocksImageCarousel;
       'page-blocks.image-gallery': PageBlocksImageGallery;
       'page-blocks.image-text': PageBlocksImageText;
+      'page-blocks.link-card': PageBlocksLinkCard;
+      'page-blocks.link-cards': PageBlocksLinkCards;
       'page-blocks.list': PageBlocksList;
+      'page-blocks.newsletter-box': PageBlocksNewsletterBox;
       'page-blocks.node-planner': PageBlocksNodePlanner;
       'page-blocks.partner': PageBlocksPartner;
       'page-blocks.photo-carousel': PageBlocksPhotoCarousel;
       'page-blocks.product-card': PageBlocksProductCard;
+      'page-blocks.product-list': PageBlocksProductList;
+      'page-blocks.product-list-item': PageBlocksProductListItem;
       'page-blocks.pros-cons': PageBlocksProsCons;
       'page-blocks.quote': PageBlocksQuote;
       'page-blocks.region-slider': PageBlocksRegionSlider;
@@ -766,6 +940,8 @@ declare module '@strapi/strapi' {
       'page-blocks.verdict': PageBlocksVerdict;
       'page-blocks.verdict-criterion': PageBlocksVerdictCriterion;
       'page-blocks.video-embed': PageBlocksVideoEmbed;
+      'page-blocks.winners-row': PageBlocksWinnersRow;
+      'page-blocks.winners-table': PageBlocksWinnersTable;
       'partner.opening-hours': PartnerOpeningHours;
       'route.route-end-location': RouteRouteEndLocation;
       'route.route-markings': RouteRouteMarkings;

@@ -523,6 +523,12 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
         };
       }>;
     publishedAt: Schema.Attribute.DateTime;
+    role: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     slug: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -637,6 +643,12 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    affiliate_disclosure: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     article_type: Schema.Attribute.Enumeration<
       ['toplijst', 'gebiedsgids', 'reisverhaal', 'review', 'praktisch']
     > &
@@ -676,6 +688,11 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
         'page-blocks.photo-carousel',
         'page-blocks.route-block',
         'page-blocks.node-planner',
+        'page-blocks.product-list',
+        'page-blocks.newsletter-box',
+        'page-blocks.cta-box',
+        'page-blocks.link-cards',
+        'page-blocks.winners-table',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -706,6 +723,13 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    layout: Schema.Attribute.Enumeration<['standaard', 'gids']> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<'standaard'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -926,6 +950,53 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCrmTaskCrmTask extends Struct.CollectionTypeSchema {
+  collectionName: 'crm_tasks';
+  info: {
+    description: 'Eigen taken in het CRM, en automatische taken die afgevinkt of verborgen zijn (auto_key). Beheer via het menu CRM > Taken.';
+    displayName: 'CRM-taak';
+    pluralName: 'crm-tasks';
+    singularName: 'crm-task';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    auto_key: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    done_at: Schema.Attribute.DateTime;
+    due_date: Schema.Attribute.Date;
+    link_id: Schema.Attribute.String;
+    link_label: Schema.Attribute.String;
+    link_type: Schema.Attribute.Enumeration<
+      ['partner', 'prospect', 'invoice', 'transaction', 'route']
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::crm-task.crm-task'
+    > &
+      Schema.Attribute.Private;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    snoozed_until: Schema.Attribute.Date;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -3713,6 +3784,7 @@ declare module '@strapi/strapi' {
       'api::blog-post.blog-post': ApiBlogPostBlogPost;
       'api::city.city': ApiCityCity;
       'api::country.country': ApiCountryCountry;
+      'api::crm-task.crm-task': ApiCrmTaskCrmTask;
       'api::faq-category.faq-category': ApiFaqCategoryFaqCategory;
       'api::faq.faq': ApiFaqFaq;
       'api::favorite-logie.favorite-logie': ApiFavoriteLogieFavoriteLogie;

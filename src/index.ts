@@ -1,6 +1,8 @@
 import type { Core } from '@strapi/strapi';
 
+import { registerCrmRoutes } from './utils/crm';
 import { buildRouteAutofill } from './utils/gpx-autofill';
+import { getGpxCheckReport, rebuildRouteGpx, recheckRoute, startGpxCheck } from './utils/gpx-check';
 import { ensurePartnerInviteCodes } from './utils/partner-invite';
 import {
   bookDirectInOctopus,
@@ -33,6 +35,8 @@ export default {
    * This gives you an opportunity to extend code.
    */
   register({ strapi }: { strapi: Core.Strapi }) {
+    // Menu CRM: overzicht en taken (src/utils/crm.ts).
+    registerCrmRoutes(strapi);
     // Admin-routes voor de knoppen "Verstuur eerste mail" / "Verstuur opvolgmail"
     // / "Testmail naar mij" in de lijst Prospects (zie src/admin/app.tsx).
     // Enkel bereikbaar voor ingelogde admin-gebruikers.
@@ -60,6 +64,73 @@ export default {
             const to = ctx.state?.user?.email;
             if (!documentId || !to) return ctx.badRequest('Geen prospect of geen e-mailadres voor jouw account');
             ctx.body = await sendTestMail(strapi, String(documentId), readKind(kind), to);
+          },
+          config: { policies: ['admin::isAuthenticatedAdmin'] },
+        },
+      ],
+    } as any);
+
+    // GPX-check van knooppuntenroutes (menu "GPX-check", zie src/admin/pages/GpxCheck.tsx).
+    const relinkGpx = async (draftId: number, fileId: number) => {
+      const route = (await strapi.entityService.findOne('api::route.route', draftId, {
+        populate: {
+          route_start_locations: {
+            populate: {
+              gpx_file: true,
+              address: { populate: { city: true, province: true, country: true, region: true } },
+            },
+          },
+        },
+      } as never)) as { route_start_locations?: Array<Record<string, unknown>> } | null;
+      const locations = route?.route_start_locations ?? [];
+      if (!locations.length) throw new Error('De route heeft geen startlocatie');
+      const next = locations.map((location, index) =>
+        index === 0 ? { ...location, gpx_file: fileId, read_out_gpx: true } : location
+      );
+      // Zelfde weg als opslaan in de admin: de lifecycle leest de GPX daarna in.
+      await strapi.entityService.update('api::route.route', draftId, {
+        data: { route_start_locations: next } as never,
+      });
+    };
+    strapi.server.routes({
+      type: 'admin',
+      prefix: '/gpx-check',
+      routes: [
+        {
+          method: 'GET',
+          path: '/report',
+          handler: async (ctx: any) => {
+            ctx.body = await getGpxCheckReport(strapi);
+          },
+          config: { policies: ['admin::isAuthenticatedAdmin'] },
+        },
+        {
+          method: 'POST',
+          path: '/run',
+          handler: async (ctx: any) => {
+            ctx.body = await startGpxCheck(strapi);
+          },
+          config: { policies: ['admin::isAuthenticatedAdmin'] },
+        },
+        {
+          method: 'POST',
+          path: '/rebuild',
+          handler: async (ctx: any) => {
+            const { documentIds } = ctx.request.body || {};
+            if (!Array.isArray(documentIds) || !documentIds.length) return ctx.badRequest('Kies minstens één route');
+            if (documentIds.length > 10) return ctx.badRequest('Maximaal 10 routes per keer');
+            const results = [];
+            for (const documentId of documentIds.map(String)) {
+              try {
+                const rebuilt = await rebuildRouteGpx(strapi, documentId, relinkGpx);
+                const check = await recheckRoute(strapi, documentId);
+                results.push({ documentId, ok: true, ...rebuilt, check });
+              } catch (error: any) {
+                strapi.log.warn(`[gpx-check] herbouw ${documentId}: ${error?.message}`);
+                results.push({ documentId, ok: false, message: error?.message || 'Mislukt' });
+              }
+            }
+            ctx.body = { results };
           },
           config: { policies: ['admin::isAuthenticatedAdmin'] },
         },

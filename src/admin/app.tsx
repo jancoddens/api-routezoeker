@@ -1,6 +1,6 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
 import { useFetchClient, useNotification } from '@strapi/strapi/admin';
-import { ChartPie as FinanceIcon, FilePdf as FileIcon } from '@strapi/icons';
+import { User as CrmIcon } from '@strapi/icons';
 
 // Knoppen in de lijst Prospects (Content Manager): vink prospects aan en kies
 // "Verstuur eerste mail", "Verstuur opvolgmail" of "Testmail naar mij".
@@ -112,23 +112,15 @@ export default {
     locales: [],
   },
   register(app: StrapiApp) {
-    // Menu "Facturen": proforma's voor partnerabonnementen.
+    // Menu "CRM": partners, prospects, mails, facturen, transacties en routekwaliteit
+    // onder één ingang met een eigen submenu (src/admin/pages/crm).
     app.addMenuLink({
-      to: 'partner-invoices',
-      icon: FileIcon,
-      intlLabel: { id: 'partner-invoices.menu', defaultMessage: 'Facturen' },
+      to: 'crm',
+      icon: CrmIcon,
+      intlLabel: { id: 'crm.menu', defaultMessage: 'CRM' },
       permissions: [],
       position: 3,
-      Component: () => import('./pages/Invoices'),
-    });
-    // Menu "Financieel": bankbewegingen (inkomsten/uitgaven), zoals in het oude systeem.
-    app.addMenuLink({
-      to: 'transactions',
-      icon: FinanceIcon,
-      intlLabel: { id: 'transactions.menu', defaultMessage: 'Financieel' },
-      permissions: [],
-      position: 4,
-      Component: () => import('./pages/Transactions'),
+      Component: () => import('./pages/crm'),
     });
   },
   bootstrap(app: StrapiApp) {

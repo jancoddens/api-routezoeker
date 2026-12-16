@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "crm_tasks",
+  "info": {
+    "singularName": "crm-task",
+    "pluralName": "crm-tasks",
+    "displayName": "CRM-taak",
+    "description": "Eigen taken in het CRM, en automatische taken die afgevinkt of verborgen zijn (auto_key). Beheer via het menu CRM > Taken."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "notes": { "type": "text" },
+    "due_date": { "type": "date" },
+    "done_at": { "type": "datetime" },
+    "auto_key": { "type": "string" },
+    "snoozed_until": { "type": "date" },
+    "link_type": { "type": "enumeration", "enum": ["partner", "prospect", "invoice", "transaction", "route"] },
+    "link_id": { "type": "string" },
+    "link_label": { "type": "string" }
+  }
+}

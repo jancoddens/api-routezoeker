@@ -963,9 +963,11 @@ export const buildRouteAutofill = async (route: RouteEntity, strapi: Core.Strapi
           : parsed.description,
       address: buildAddress(startLocation.address, parsed.start.latitude, parsed.start.longitude),
       distance_km: parsed.distanceKm,
-      duration_minutes: parsed.durationMinutes,
-      elevation_gain: parsed.elevationGain,
-      elevation_loss: parsed.elevationLoss,
+      // GPX zonder tijden of hoogtes (bv. gemaakt met de knooppuntenplanner):
+      // bestaande waarden behouden i.p.v. ze leeg te maken.
+      duration_minutes: parsed.durationMinutes ?? startLocation.duration_minutes ?? null,
+      elevation_gain: parsed.elevationGain ?? startLocation.elevation_gain ?? null,
+      elevation_loss: parsed.elevationLoss ?? startLocation.elevation_loss ?? null,
       route_geometry: parsed.routeGeometry,
       elevation_profile: parsed.elevationProfile,
       read_out_gpx: false,
