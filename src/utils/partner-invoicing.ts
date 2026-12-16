@@ -269,6 +269,7 @@ export const getOverview = async (strapi: Core.Strapi) => {
       status: i.status_invoice,
       name: i.partner_name,
       subscriptionDocumentId: i.subscription_document_id,
+      partnerDocumentId: i.partner_document_id,
       invoiceDate: i.invoice_date,
       dueDate: i.due_date,
       periodStart: i.period_start,

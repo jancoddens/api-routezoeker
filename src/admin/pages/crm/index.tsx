@@ -14,6 +14,9 @@ const Invoices = React.lazy(() => import('../Invoices'));
 const Transactions = React.lazy(() => import('../Transactions'));
 const GpxCheck = React.lazy(() => import('../GpxCheck'));
 const Soon = React.lazy(() => import('./Soon'));
+const Partners = React.lazy(() => import('./Partners'));
+const PartnerDetail = React.lazy(() => import('./PartnerDetail'));
+const FreeInvoice = React.lazy(() => import('./FreeInvoice'));
 
 type Counts = { tasks: number; toBook: number; partners: number };
 
@@ -79,7 +82,9 @@ const CrmApp = () => {
           <Route path="facturen" element={<Invoices />} />
           <Route path="transacties" element={<Transactions />} />
           <Route path="routes" element={<GpxCheck />} />
-          <Route path="partners/*" element={<Soon title="Partners" />} />
+          <Route path="partners" element={<Partners />} />
+          <Route path="partners/:documentId" element={<PartnerDetail />} />
+          <Route path="facturen/nieuw" element={<FreeInvoice />} />
           <Route path="prospects/*" element={<Soon title="Prospects" />} />
           <Route path="mails/*" element={<Soon title="Mails" />} />
           <Route path="instellingen" element={<Soon title="Instellingen" />} />

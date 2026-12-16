@@ -1,5 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
+import { addNote, createFreeInvoice, deleteNote, getCrmPartner, listCrmPartners } from './crm-partners';
+import { getCrmSettings, saveCrmSettings } from './crm-settings';
 import { getGpxCheckReport } from './gpx-check';
 import { getOverview as getInvoicingOverview } from './partner-invoicing';
 import { listTransactions } from './transactions';
@@ -369,6 +371,13 @@ export const registerCrmRoutes = (strapi: Core.Strapi) => {
       { method: 'POST', path: '/tasks/dismiss', handler: guard((ctx) => dismissTask(strapi, ctx.request.body || {})), config },
       { method: 'PUT', path: '/tasks/:id', handler: guard((ctx) => updateTask(strapi, Number(ctx.params.id), ctx.request.body || {})), config },
       { method: 'DELETE', path: '/tasks/:id', handler: guard((ctx) => deleteTask(strapi, Number(ctx.params.id))), config },
+      { method: 'GET', path: '/partners', handler: guard(() => listCrmPartners(strapi)), config },
+      { method: 'GET', path: '/partners/:documentId', handler: guard((ctx) => getCrmPartner(strapi, String(ctx.params.documentId))), config },
+      { method: 'POST', path: '/notes', handler: guard((ctx) => addNote(strapi, ctx.request.body || {}, ctx.state?.user)), config },
+      { method: 'DELETE', path: '/notes/:id', handler: guard((ctx) => deleteNote(strapi, Number(ctx.params.id))), config },
+      { method: 'POST', path: '/invoices/free', handler: guard((ctx) => createFreeInvoice(strapi, ctx.request.body || {})), config },
+      { method: 'GET', path: '/settings', handler: guard(() => getCrmSettings(strapi)), config },
+      { method: 'PUT', path: '/settings', handler: guard((ctx) => saveCrmSettings(strapi, ctx.request.body || {})), config },
     ],
   } as any);
 };

@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "crm_notes",
+  "info": {
+    "singularName": "crm-note",
+    "pluralName": "crm-notes",
+    "displayName": "CRM-notitie",
+    "description": "Notities en tijdlijn bij partners en prospects in het CRM."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "attributes": {
+    "target_type": { "type": "enumeration", "enum": ["partner", "prospect"], "required": true },
+    "target_id": { "type": "string", "required": true },
+    "kind": { "type": "enumeration", "enum": ["notitie", "mail", "factuur", "account", "fase"], "default": "notitie" },
+    "text": { "type": "text", "required": true },
+    "author": { "type": "string" }
+  }
+}

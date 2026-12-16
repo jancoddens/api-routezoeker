@@ -23,6 +23,8 @@ const EDITABLE_TEXT_FIELDS = {
   booking_url: { max: 500 },
   phone: { max: 50 },
   email: { max: 255 },
+  // Bv. "vanaf € 95 per nacht" (logies).
+  price_indication: { max: 120 },
 } as const;
 
 type EditableTextField = keyof typeof EDITABLE_TEXT_FIELDS;
@@ -111,6 +113,7 @@ const toDashboardPartner = (partner: any, extra: Record<string, unknown> = {}) =
   booking_url: partner.booking_url ?? '',
   phone: partner.phone ?? '',
   email: partner.email ?? '',
+  price_indication: partner.price_indication ?? '',
   cover_image: toMedia(partner.cover_image),
   logo: toMedia(partner.logo),
   gallery: (Array.isArray(partner.gallery) ? partner.gallery : []).map(toMedia).filter(Boolean),

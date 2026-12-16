@@ -199,6 +199,15 @@
         }
       }
     },
+    "price_indication": {
+      "type": "string",
+      "maxLength": 120,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "has_terrace": {
       "type": "boolean",
       "default": false,

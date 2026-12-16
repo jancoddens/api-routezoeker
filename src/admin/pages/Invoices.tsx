@@ -17,6 +17,7 @@ import {
   Tr,
   Typography,
 } from '@strapi/design-system';
+import { useNavigate } from 'react-router-dom';
 import { BookingDetails, type InvoiceBooking } from '../components/BookingDetails';
 
 // Overzicht facturatie partnerabonnementen (menu "Facturen").
@@ -108,6 +109,7 @@ type Dialog =
   | null;
 
 const InvoicesPage = () => {
+  const navigate = useNavigate();
   const { get, post } = useFetchClient();
   const { toggleNotification } = useNotification();
   const [data, setData] = React.useState<Overview | null>(null);
@@ -198,9 +200,12 @@ const InvoicesPage = () => {
         title="Facturen partners"
         subtitle="Proforma's voor partnerabonnementen. De officiële factuur maak je in Octopus."
         primaryAction={
-          <Button variant="tertiary" onClick={load} loading={loading}>
-            Vernieuwen
-          </Button>
+          <Flex gap={2}>
+            <Button variant="tertiary" onClick={load} loading={loading}>
+              Vernieuwen
+            </Button>
+            <Button onClick={() => navigate('/crm/facturen/nieuw')}>Losse proforma</Button>
+          </Flex>
         }
       />
       <Layouts.Content>

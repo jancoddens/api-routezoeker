@@ -956,6 +956,51 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCrmNoteCrmNote extends Struct.CollectionTypeSchema {
+  collectionName: 'crm_notes';
+  info: {
+    description: 'Notities en tijdlijn bij partners en prospects in het CRM.';
+    displayName: 'CRM-notitie';
+    pluralName: 'crm-notes';
+    singularName: 'crm-note';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    author: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    kind: Schema.Attribute.Enumeration<
+      ['notitie', 'mail', 'factuur', 'account', 'fase']
+    > &
+      Schema.Attribute.DefaultTo<'notitie'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::crm-note.crm-note'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    target_id: Schema.Attribute.String & Schema.Attribute.Required;
+    target_type: Schema.Attribute.Enumeration<['partner', 'prospect']> &
+      Schema.Attribute.Required;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCrmTaskCrmTask extends Struct.CollectionTypeSchema {
   collectionName: 'crm_tasks';
   info: {
@@ -2071,6 +2116,15 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
         };
       }>;
     pois: Schema.Attribute.Relation<'manyToMany', 'api::poi.poi'>;
+    price_indication: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'general.seo', false> &
       Schema.Attribute.SetPluginOptions<{
@@ -3784,6 +3838,7 @@ declare module '@strapi/strapi' {
       'api::blog-post.blog-post': ApiBlogPostBlogPost;
       'api::city.city': ApiCityCity;
       'api::country.country': ApiCountryCountry;
+      'api::crm-note.crm-note': ApiCrmNoteCrmNote;
       'api::crm-task.crm-task': ApiCrmTaskCrmTask;
       'api::faq-category.faq-category': ApiFaqCategoryFaqCategory;
       'api::faq.faq': ApiFaqFaq;
