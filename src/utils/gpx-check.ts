@@ -29,7 +29,7 @@ import {
   type PlannerPath,
 } from './node-planner-graph';
 
-export type GpxCheckStatus = 'ok' | 'afwijking' | 'fout' | 'geen-gpx';
+export type GpxCheckStatus = 'ok' | 'afwijking' | 'fout' | 'geen-gpx' | 'buiten-netwerk' | 'geen-knooppunten';
 
 export type GpxCheckResult = {
   routeId: number;
@@ -39,6 +39,8 @@ export type GpxCheckResult = {
   mode: PlannerMode;
   status: GpxCheckStatus;
   reasons: string[];
+  /** Wat je eraan kan doen (in mensentaal). */
+  advice: string;
   numbers: string[];
   gpxKm: number | null;
   networkKm: number | null;
@@ -168,7 +170,9 @@ type NetworkRoute = {
   km: number;
   line: Array<[number, number]>;
   missing: string[];
+  hints: string[];
   broken: string[];
+  total: number;
 };
 
 const routeNumbers = (row: RouteRow) =>
@@ -186,10 +190,21 @@ const buildNetworkRoute = (graph: PlannerGraph, index: ReturnType<typeof buildNo
   const points = routeNumbers(row);
   const waypointIds: number[] = [];
   const missing: string[] = [];
+  const hints: string[] = [];
   for (const point of points) {
     const node = nearestNode(index, point.lat, point.lng, mode, point.number, 0.3);
     if (!node || (point.number && node.n !== point.number)) {
+      // Tip: staat hetzelfde nummer wat verder, of ligt er een ander nummer op die plek?
+      const same = point.number ? nearestNode(index, point.lat, point.lng, mode, point.number, 0.7) : null;
+      const other = nearestNode(index, point.lat, point.lng, mode, null, 0.3);
+      let hint = 'geen knooppunt in de buurt';
+      if (same && same.n === point.number) {
+        hint = `ligt ${Math.round(haversineKm(point.lat, point.lng, same.lat, same.lng) * 1000)} m verder: locatie in Strapi aanpassen`;
+      } else if (other) {
+        hint = `op die plek ligt nu knooppunt ${other.n}: hernummerd?`;
+      }
       missing.push(point.number || '?');
+      hints.push(`${point.number || '?'} (${hint})`);
       continue;
     }
     waypointIds.push(node.id);
@@ -218,7 +233,7 @@ const buildNetworkRoute = (graph: PlannerGraph, index: ReturnType<typeof buildNo
       }
     }
   }
-  return { waypointIds, legs, km, line, missing, broken };
+  return { waypointIds, legs, km, line, missing, hints, broken, total: points.length };
 };
 
 const routeMode = (row: RouteRow) => modeFromThemeSlug(row.theme?.slug || 'wandelroutes');
@@ -238,6 +253,7 @@ const checkRow = async (graph: PlannerGraph, index: ReturnType<typeof buildNodeI
     mode,
     status: 'ok',
     reasons: [],
+    advice: '',
     numbers,
     gpxKm: null,
     networkKm: null,
@@ -252,13 +268,32 @@ const checkRow = async (graph: PlannerGraph, index: ReturnType<typeof buildNodeI
 
   const network = buildNetworkRoute(graph, index, row, mode);
   base.networkKm = network.line.length > 1 ? Math.round(network.km * 100) / 100 : null;
-  if (network.missing.length) base.reasons.push(`Niet in het netwerk: ${network.missing.join(', ')}`);
-  if (network.broken.length) base.reasons.push(`Geen verbinding: ${network.broken.join('; ')}`);
+
+  // Geen (bruikbare) knooppunten ingevuld: niets om mee te vergelijken.
+  if (network.total < 2) {
+    base.status = 'geen-knooppunten';
+    base.reasons.push(network.total ? 'Maar één knooppunt ingevuld' : 'Geen knooppunten ingevuld bij de route');
+    base.advice = 'Niet te controleren. Is het een knooppuntenroute? Vul dan de knooppunten in bij de route in Strapi.';
+    return base;
+  }
+  // Geen enkel knooppunt gevonden: het gebied zit niet in de planner (bv. Nederland of Wallonië zonder netwerk).
+  if (network.missing.length === network.total) {
+    base.status = 'buiten-netwerk';
+    base.reasons.push(`Geen enkel van de ${network.total} knooppunten gevonden in het ${mode === 'fietsen' ? 'fiets' : 'wandel'}netwerk van de planner`);
+    base.advice =
+      'Meestal ligt de route in een gebied dat nog niet in de knooppuntenplanner zit. Niets te doen; de GPX blijft zoals hij is.';
+    return base;
+  }
+  if (network.missing.length) {
+    base.reasons.push(`Knooppunt niet gevonden: ${network.hints.join('; ')}`);
+  }
+  if (network.broken.length) base.reasons.push(`Geen verbinding in het netwerk tussen ${network.broken.join('; ')}`);
 
   const xml = await readUpload(file?.url);
   if (!xml) {
     base.status = 'geen-gpx';
     base.reasons.unshift('Geen GPX gekoppeld of bestand niet gevonden');
+    base.advice = network.missing.length || network.broken.length ? 'Verbeter eerst de knooppunten, dan kan de planner een GPX maken.' : 'Vink de route aan en klik "Herbouw GPX" om een GPX te maken met de planner.';
     return base;
   }
   const track = parseTrack(xml);
@@ -268,12 +303,16 @@ const checkRow = async (graph: PlannerGraph, index: ReturnType<typeof buildNodeI
   if (track.length < 2) {
     base.status = 'fout';
     base.reasons.unshift('GPX bevat geen spoor');
+    base.advice = 'Het GPX-bestand is leeg of kapot. Herbouw de GPX met de planner.';
     return base;
   }
   base.gpxKm = Math.round(lineKm(track) * 100) / 100;
 
   if (network.missing.length || network.broken.length || network.line.length < 2) {
     base.status = 'fout';
+    base.advice = network.missing.length
+      ? 'Open de route in Strapi en pas bij Knooppunten het nummer of de locatie aan zoals hierboven aangegeven. Daarna opnieuw checken; herbouwen kan pas als alle knooppunten gevonden worden.'
+      : 'Twee opeenvolgende knooppunten zijn niet verbonden in het netwerk. Kijk de volgorde van de knooppunten na in Strapi (ontbreekt er een tussenin?).';
     return base;
   }
 
@@ -290,6 +329,12 @@ const checkRow = async (graph: PlannerGraph, index: ReturnType<typeof buildNodeI
   }
   if (base.hasAuthor) base.reasons.push('GPX bevat een author-veld');
   base.status = base.reasons.length ? 'afwijking' : 'ok';
+  if (base.status === 'afwijking') {
+    base.advice =
+      base.reasons.length === 1 && base.hasAuthor
+        ? 'Enkel de naam van de maker staat in de GPX. Herbouwen maakt een schone GPX.'
+        : 'De GPX volgt het huidige netwerk niet. Vink de route aan en klik "Herbouw GPX": de planner maakt een nieuwe GPX via deze knooppunten.';
+  }
   return base;
 };
 

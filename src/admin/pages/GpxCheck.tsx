@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Layouts, Page, useFetchClient, useNotification } from '@strapi/strapi/admin';
-import { Badge, Box, Button, Checkbox, Flex, Searchbar, Table, Tbody, Td, Th, Thead, Tr, Typography } from '@strapi/design-system';
+import { Badge, Box, Button, Checkbox, Flex, Searchbar, Typography } from '@strapi/design-system';
 
 // Menu "GPX-check": vergelijkt de GPX van knooppuntenroutes met het actuele
 // netwerk van de knooppuntenplanner en herbouwt ze op vraag.
@@ -9,7 +9,7 @@ import { Badge, Box, Button, Checkbox, Flex, Searchbar, Table, Tbody, Td, Th, Th
 const API = '/gpx-check';
 const MAX_REBUILD = 10;
 
-type Status = 'ok' | 'afwijking' | 'fout' | 'geen-gpx';
+type Status = 'ok' | 'afwijking' | 'fout' | 'geen-gpx' | 'buiten-netwerk' | 'geen-knooppunten';
 
 type Result = {
   documentId: string;
@@ -18,6 +18,7 @@ type Result = {
   mode: 'wandelen' | 'fietsen';
   status: Status;
   reasons: string[];
+  advice?: string;
   numbers: string[];
   gpxKm: number | null;
   networkKm: number | null;
@@ -36,17 +37,35 @@ type Report = {
 };
 
 const STATUS_LABEL: Record<Status, string> = {
-  afwijking: 'Afwijking',
-  fout: 'Fout',
+  afwijking: 'GPX herbouwen',
   'geen-gpx': 'Geen GPX',
+  fout: 'Knooppunt aanpassen',
+  'buiten-netwerk': 'Buiten de planner',
+  'geen-knooppunten': 'Geen knooppunten',
   ok: 'In orde',
 };
 const STATUS_VARIANT: Record<Status, 'danger' | 'warning' | 'secondary' | 'success'> = {
-  fout: 'danger',
   afwijking: 'warning',
-  'geen-gpx': 'secondary',
+  'geen-gpx': 'warning',
+  fout: 'danger',
+  'buiten-netwerk': 'secondary',
+  'geen-knooppunten': 'secondary',
   ok: 'success',
 };
+// Uitleg bovenaan per filter: wat betekent het en wat moet je doen.
+const FILTER_HELP: Record<string, string> = {
+  afwijking:
+    'De GPX volgt het huidige knooppuntennetwerk niet (te lang/kort, of de lijn ligt ernaast). Oplossing: vink de routes aan (max. 10) en klik "Herbouw GPX". De planner maakt een nieuwe GPX via dezelfde knooppunten en publiceert de route.',
+  'geen-gpx': 'Er hangt geen GPX aan de route. Waar de knooppunten kloppen, kan de planner er een maken: vink aan en klik "Herbouw GPX".',
+  fout:
+    'Eén of meer knooppunten van de route vindt de planner niet terug (hernummerd, verkeerde locatie of verkeerde volgorde). Oplossing: open de route in Strapi en pas de knooppunten aan zoals per route aangegeven. Daarna "Check alle routes".',
+  'buiten-netwerk':
+    'Geen enkel knooppunt van de route zit in de planner, meestal omdat het gebied (bv. Nederland of Wallonië) nog niet in het netwerk zit. Niets te doen.',
+  'geen-knooppunten': 'Bij deze routes zijn geen (of maar één) knooppunten ingevuld, dus er valt niets te vergelijken. Niets te doen, tenzij het eigenlijk een knooppuntenroute is.',
+  ok: 'GPX en netwerk komen overeen.',
+  alle: 'Alle gecontroleerde routes.',
+};
+const FILTERS: (Status | 'alle')[] = ['afwijking', 'geen-gpx', 'fout', 'buiten-netwerk', 'geen-knooppunten', 'ok', 'alle'];
 
 const km = (value: number | null) => (value === null ? '–' : `${value.toLocaleString('nl-BE', { maximumFractionDigits: 2 })} km`);
 const dateTime = (value: string | null) =>
@@ -161,15 +180,12 @@ const GpxCheckPage = () => {
       <Layouts.Content>
         <Box paddingBottom={4}>
           <Typography variant="omega" textColor="neutral600">
-            Vergelijkt de GPX van elke gepubliceerde route met knooppunten met de route via het actuele netwerk.
-            Afwijking = lengte meer dan 7% anders, of de lijn ligt ergens meer dan 75 m naast het netwerk, of de GPX
-            bevat een author. Herbouwen maakt een nieuwe GPX met de knooppuntenplanner (map gpx), koppelt hem aan de
-            eerste startlocatie, leest hem in en publiceert de route. Het oude bestand blijft in de mediabibliotheek.
+            Vergelijkt de GPX van elke gepubliceerde knooppuntenroute met dezelfde route via het actuele netwerk van de knooppuntenplanner.
           </Typography>
         </Box>
 
         <Flex gap={2} paddingBottom={4} wrap="wrap">
-          {(['afwijking', 'fout', 'geen-gpx', 'ok', 'alle'] as const).map((key) => (
+          {FILTERS.map((key) => (
             <Button key={key} variant={filter === key ? 'default' : 'tertiary'} size="S" onClick={() => setFilter(key)}>
               {key === 'alle' ? `Alle (${results.length})` : `${STATUS_LABEL[key]} (${counts[key] ?? 0})`}
             </Button>
@@ -211,68 +227,79 @@ const GpxCheckPage = () => {
           </Flex>
         ) : null}
 
-        <Table colCount={8} rowCount={visible.length}>
-          <Thead>
-            <Tr>
-              <Th>
-                <Typography variant="sigma"> </Typography>
-              </Th>
-              <Th><Typography variant="sigma">Route</Typography></Th>
-              <Th><Typography variant="sigma">Status</Typography></Th>
-              <Th><Typography variant="sigma">GPX</Typography></Th>
-              <Th><Typography variant="sigma">Netwerk</Typography></Th>
-              <Th><Typography variant="sigma">Verschil</Typography></Th>
-              <Th><Typography variant="sigma">Max. afwijking</Typography></Th>
-              <Th><Typography variant="sigma">Waarom</Typography></Th>
-            </Tr>
-          </Thead>
-          <Tbody>
-            {visible.slice(0, 300).map((item) => (
-              <Tr key={item.documentId}>
-                <Td>
-                  {rebuildable(item) ? (
-                    <Checkbox
-                      aria-label={`Selecteer ${item.title}`}
-                      checked={selected.includes(item.documentId)}
-                      onCheckedChange={() => toggle(item.documentId)}
-                    />
-                  ) : null}
-                </Td>
-                <Td>
-                  <Flex direction="column" alignItems="flex-start" gap={1}>
-                    <a href={`https://www.routezoeker.com${item.href}`} target="_blank" rel="noreferrer">
-                      <Typography fontWeight="semiBold">{item.title}</Typography>
-                    </a>
-                    <Typography variant="pi" textColor="neutral600">
-                      {item.mode} · {item.numbers.join(' › ')}
+        <Box background="primary100" padding={3} hasRadius marginBottom={4}>
+          <Typography textColor="primary700">{FILTER_HELP[filter]}</Typography>
+        </Box>
+
+        <Flex direction="column" gap={2} alignItems="stretch">
+          {visible.slice(0, 300).map((item) => {
+            const numbers = item.numbers.length > 14 ? `${item.numbers.slice(0, 14).join(' › ')} › … (${item.numbers.length} knooppunten)` : item.numbers.join(' › ');
+            const facts = [
+              item.gpxKm !== null ? `GPX ${km(item.gpxKm)}` : null,
+              item.networkKm !== null ? `netwerk ${km(item.networkKm)}` : null,
+              item.diffPct !== null ? `verschil ${item.diffPct > 0 ? '+' : ''}${item.diffPct}%` : null,
+              item.deviationM !== null ? `lijn tot ${item.deviationM} m ernaast` : null,
+              item.gpxCreator ? `gemaakt met ${item.gpxCreator.slice(0, 30)}` : null,
+            ].filter(Boolean);
+            return (
+              <Box key={item.documentId} background="neutral0" hasRadius shadow="tableShadow" padding={4}>
+                <Flex gap={3} alignItems="flex-start">
+                  <Box style={{ width: 24, paddingTop: 2 }}>
+                    {rebuildable(item) ? (
+                      <Checkbox
+                        aria-label={`Selecteer ${item.title}`}
+                        checked={selected.includes(item.documentId)}
+                        onCheckedChange={() => toggle(item.documentId)}
+                      />
+                    ) : null}
+                  </Box>
+                  <Box style={{ flex: 1, minWidth: 0 }}>
+                    <Flex gap={2} alignItems="center" wrap="wrap">
+                      <a href={`https://www.routezoeker.com${item.href}`} target="_blank" rel="noreferrer">
+                        <Typography fontWeight="bold">{item.title}</Typography>
+                      </a>
+                      <Badge variant={STATUS_VARIANT[item.status]}>{STATUS_LABEL[item.status]}</Badge>
+                      <Typography variant="pi" textColor="neutral600">
+                        {item.mode}
+                      </Typography>
+                    </Flex>
+                    <Typography variant="pi" textColor="neutral600" tag="p" style={{ overflowWrap: 'anywhere' }}>
+                      {numbers}
                     </Typography>
+                    {facts.length ? (
+                      <Typography variant="pi" textColor="neutral700" tag="p">
+                        {facts.join(' · ')}
+                      </Typography>
+                    ) : null}
+                    {item.reasons.length ? (
+                      <Box paddingTop={2}>
+                        {item.reasons.map((reason) => (
+                          <Typography key={reason} variant="omega" tag="p" style={{ overflowWrap: 'anywhere' }}>
+                            {reason}
+                          </Typography>
+                        ))}
+                      </Box>
+                    ) : null}
+                    {item.advice ? (
+                      <Box paddingTop={1}>
+                        <Typography variant="omega" fontWeight="semiBold" textColor="primary700" tag="p">
+                          Wat doen: {item.advice}
+                        </Typography>
+                      </Box>
+                    ) : null}
+                  </Box>
+                  <Box style={{ flexShrink: 0 }}>
                     <a href={`/admin/content-manager/collection-types/api::route.route/${item.documentId}`}>
-                      <Typography variant="pi">Bewerk in Strapi</Typography>
+                      <Typography variant="pi" fontWeight="semiBold">
+                        Open in Strapi
+                      </Typography>
                     </a>
-                  </Flex>
-                </Td>
-                <Td>
-                  <Badge variant={STATUS_VARIANT[item.status]}>{STATUS_LABEL[item.status]}</Badge>
-                </Td>
-                <Td>
-                  <Typography>{km(item.gpxKm)}</Typography>
-                  {item.gpxCreator ? (
-                    <Typography variant="pi" textColor="neutral600">
-                      {' '}
-                      {item.gpxCreator.slice(0, 30)}
-                    </Typography>
-                  ) : null}
-                </Td>
-                <Td><Typography>{km(item.networkKm)}</Typography></Td>
-                <Td><Typography>{item.diffPct === null ? '–' : `${item.diffPct > 0 ? '+' : ''}${item.diffPct}%`}</Typography></Td>
-                <Td><Typography>{item.deviationM === null ? '–' : `${item.deviationM} m`}</Typography></Td>
-                <Td style={{ whiteSpace: 'normal', maxWidth: 360 }}>
-                  <Typography variant="pi">{item.reasons.join(' · ') || '–'}</Typography>
-                </Td>
-              </Tr>
-            ))}
-          </Tbody>
-        </Table>
+                  </Box>
+                </Flex>
+              </Box>
+            );
+          })}
+        </Flex>
         {visible.length > 300 ? (
           <Box paddingTop={2}>
             <Typography variant="pi" textColor="neutral600">
