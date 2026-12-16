@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
 import { addNote, createFreeInvoice, deleteNote, getCrmPartner, listCrmPartners } from './crm-partners';
+import { getProspect, getProspectBoard, updateProspects } from './crm-prospects';
 import { getCrmSettings, saveCrmSettings } from './crm-settings';
 import { getGpxCheckReport } from './gpx-check';
 import { getOverview as getInvoicingOverview } from './partner-invoicing';
@@ -376,6 +377,9 @@ export const registerCrmRoutes = (strapi: Core.Strapi) => {
       { method: 'POST', path: '/notes', handler: guard((ctx) => addNote(strapi, ctx.request.body || {}, ctx.state?.user)), config },
       { method: 'DELETE', path: '/notes/:id', handler: guard((ctx) => deleteNote(strapi, Number(ctx.params.id))), config },
       { method: 'POST', path: '/invoices/free', handler: guard((ctx) => createFreeInvoice(strapi, ctx.request.body || {})), config },
+      { method: 'GET', path: '/prospects', handler: guard((ctx) => getProspectBoard(strapi, ctx.query || {})), config },
+      { method: 'GET', path: '/prospects/:documentId', handler: guard((ctx) => getProspect(strapi, String(ctx.params.documentId))), config },
+      { method: 'PUT', path: '/prospects', handler: guard((ctx) => updateProspects(strapi, ctx.request.body || {})), config },
       { method: 'GET', path: '/settings', handler: guard(() => getCrmSettings(strapi)), config },
       { method: 'PUT', path: '/settings', handler: guard((ctx) => saveCrmSettings(strapi, ctx.request.body || {})), config },
     ],

@@ -6,6 +6,8 @@ import { getHorecaPackagePrices } from './horeca-packages';
 // vanuit het Routezoeker-adres. Elke mail krijgt een persoonlijke
 // uitschrijflink en de List-Unsubscribe-headers die Gmail en Outlook verwachten.
 
+import { getCrmSettings } from './crm-settings';
+
 const PROSPECT = 'api::prospect.prospect';
 const TEMPLATE = 'api::prospect-mail-template.prospect-mail-template';
 
@@ -237,6 +239,12 @@ export const ensureProspectSetup = async (strapi: Core.Strapi) => {
   await strapi.db.query(PROSPECT).updateMany({ where: { stage: { $null: true } }, data: { stage: 'nieuw' } });
 };
 
+const addDaysIso = (iso: string, days: number) => {
+  const d = new Date(iso);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+};
+
 const startOfToday = () => {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
@@ -307,6 +315,7 @@ export const queueMails = async (strapi: Core.Strapi, documentIds: string[], kin
   const sentToday = await strapi.db.query(PROSPECT).count({ where: { last_mailed_at: { $gte: startOfToday() } } });
   const room = Math.max(0, (template.max_per_day || DEFAULT_TEMPLATE.max_per_day) - sentToday);
 
+  const followUpDays = (await getCrmSettings(strapi)).prospectFollowUpDays;
   const toSend: any[] = [];
   const skipped: { name: string; reason: string }[] = [];
   for (const p of prospects) {
@@ -333,8 +342,15 @@ export const queueMails = async (strapi: Core.Strapi, documentIds: string[], kin
             last_mailed_at: now,
             mail_count: (fresh.mail_count || 0) + 1,
             last_mail_result: `${kind === 'first' ? 'Eerste mail' : 'Opvolgmail'} verstuurd ${now.slice(0, 16).replace('T', ' ')}`,
+            // Na de eerste mail: opvolgen na x dagen (CRM > Instellingen). Na de opvolgmail: geen datum meer.
+            follow_up_at: kind === 'first' ? addDaysIso(now, followUpDays) : null,
+            ...(kind === 'first' && !fresh.mailed_at ? { mailed_at: now.slice(0, 10) } : {}),
           } as any,
         });
+        await strapi.db
+          .query('api::crm-note.crm-note')
+          .create({ data: { target_type: 'prospect', target_id: fresh.documentId, kind: 'mail', text: `${kind === 'first' ? 'Eerste mail' : 'Opvolgmail'} verstuurd naar ${fresh.email}` } })
+          .catch(() => {});
       } catch (error: any) {
         strapi.log.error(`Prospectmail naar ${p.email} mislukt: ${error?.message}`);
         await strapi.db

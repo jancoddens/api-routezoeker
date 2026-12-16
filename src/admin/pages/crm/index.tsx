@@ -17,6 +17,8 @@ const Soon = React.lazy(() => import('./Soon'));
 const Partners = React.lazy(() => import('./Partners'));
 const PartnerDetail = React.lazy(() => import('./PartnerDetail'));
 const FreeInvoice = React.lazy(() => import('./FreeInvoice'));
+const Prospects = React.lazy(() => import('./Prospects'));
+const ProspectDetail = React.lazy(() => import('./ProspectDetail'));
 
 type Counts = { tasks: number; toBook: number; partners: number };
 
@@ -85,7 +87,8 @@ const CrmApp = () => {
           <Route path="partners" element={<Partners />} />
           <Route path="partners/:documentId" element={<PartnerDetail />} />
           <Route path="facturen/nieuw" element={<FreeInvoice />} />
-          <Route path="prospects/*" element={<Soon title="Prospects" />} />
+          <Route path="prospects" element={<Prospects />} />
+          <Route path="prospects/:documentId" element={<ProspectDetail />} />
           <Route path="mails/*" element={<Soon title="Mails" />} />
           <Route path="instellingen" element={<Soon title="Instellingen" />} />
           <Route path="*" element={<Navigate to="/crm" replace />} />
