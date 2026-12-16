@@ -9,9 +9,10 @@
  *
  * Er is maar één berekening: dit script vraagt ze op bij de site
  * (/api/route-character, src/lib/route-character.ts in de front) en bewaart
- * het resultaat. Enkel volledige resultaten (met wegen uit OpenStreetMap)
- * worden bewaard; lukt OpenStreetMap niet, dan probeert een volgende run het
- * opnieuw en rekent de site intussen live.
+ * het resultaat. Lukt OpenStreetMap niet (overbelast), dan wordt toch al de
+ * beperkte versie bewaard (inspanning, hoogte, labels; zonder ondergrond),
+ * zonder computed_at: een volgende run probeert die route dan opnieuw voor de
+ * volledige versie.
  *
  * Gebruik (op de server, in de map van de API):
  *   node scripts/sync-route-character.js --dry-run     enkel tellen
@@ -75,9 +76,8 @@ async function fetchCharacter(site, gpxUrl, mode) {
     if (!response.ok) return { error: `HTTP ${response.status}` };
     const data = await response.json();
     if (!data || !data.effort) return { error: 'geen kenmerken' };
-    // Zonder wegen = OpenStreetMap lukte niet: niet bewaren, later opnieuw.
-    if (!data.roads) return { error: 'onvolledig (OpenStreetMap)' };
-    return { data };
+    // Zonder wegen = OpenStreetMap lukte niet: beperkt bewaren, later opnieuw.
+    return { data, partial: !data.roads };
   } catch (error) {
     return { error: String(error?.name === 'AbortError' ? 'time-out' : error?.message || error) };
   } finally {
@@ -96,6 +96,7 @@ const main = async () => {
   let skipped = 0;
   let failed = 0;
   let noGpx = 0;
+  let partial = 0;
 
   try {
     const rows = await strapi.db.query(ROUTE_UID).findMany({
@@ -160,7 +161,8 @@ const main = async () => {
         mode,
         effort_score: result.data.effort?.score ?? null,
         data: result.data,
-        computed_at: new Date().toISOString(),
+        // Leeg bij een beperkte versie: dan telt de route bij een volgende run als "niet actueel".
+        computed_at: result.partial ? null : new Date().toISOString(),
       };
       try {
         if (previous) {
@@ -170,7 +172,8 @@ const main = async () => {
           await withRetry(() => strapi.documents(UID).create({ data }));
           created += 1;
         }
-        log(`  ${processed}. ${row.title}: inspanning ${data.effort_score}`);
+        if (result.partial) partial += 1;
+        log(`  ${processed}. ${row.title}: inspanning ${data.effort_score}${result.partial ? ' (beperkt, later opnieuw)' : ''}`);
       } catch (error) {
         failed += 1;
         log(`  mislukt: ${row.title}: ${String(error?.message || error).split('\n')[0].slice(0, 200)}`);
@@ -180,7 +183,7 @@ const main = async () => {
 
     log(
       `${options.dryRun ? 'DROGE TEST – ' : ''}${created} nieuw, ${updated} bijgewerkt, ${skipped} al actueel, ` +
-        `${failed} mislukt of onvolledig, ${noGpx} zonder GPX (${seen.size} routes).`,
+        `${partial} daarvan beperkt (volgende run opnieuw), ${failed} mislukt, ${noGpx} zonder GPX (${seen.size} routes).`,
     );
   } finally {
     await strapi.destroy().catch(() => {});
