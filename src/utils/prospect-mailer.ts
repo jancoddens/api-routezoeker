@@ -6,6 +6,7 @@ import { getHorecaPackagePrices } from './horeca-packages';
 // vanuit het Routezoeker-adres. Elke mail krijgt een persoonlijke
 // uitschrijflink en de List-Unsubscribe-headers die Gmail en Outlook verwachten.
 
+import { isAddressSuppressed, trackProspectMail } from './crm-mailer';
 import { getCrmSettings } from './crm-settings';
 
 const PROSPECT = 'api::prospect.prospect';
@@ -270,7 +271,7 @@ const textToHtml = (text: string) =>
     .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')
     .replace(/\n/g, '<br>')}</div>`;
 
-const sendOne = async (strapi: Core.Strapi, template: any, prospect: any, kind: MailKind, to: string) => {
+const sendOne = async (strapi: Core.Strapi, template: any, prospect: any, kind: MailKind, to: string, track = false) => {
   let token = prospect.unsubscribe_token;
   if (!token) {
     token = newUnsubscribeToken();
@@ -278,18 +279,26 @@ const sendOne = async (strapi: Core.Strapi, template: any, prospect: any, kind: 
   }
   const { subject, text } = renderMail(template, prospect, kind, token);
   const link = unsubscribeUrl(token);
-  await strapi.plugin('email').service('email').send({
-    to,
-    from: `${template.from_name} <${fromAddress()}>`,
-    replyTo: replyTo(),
-    subject,
-    text,
-    html: textToHtml(text),
-    headers: {
-      'List-Unsubscribe': `<${link}>, <mailto:${replyTo()}?subject=uitschrijven>`,
-      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-    },
-  });
+  // Echte mail (niet de testmail): opens en kliks meten via het CRM, met UTM-tags.
+  const tracking = track ? await trackProspectMail(strapi, kind, prospect, subject, textToHtml(text)) : null;
+  try {
+    await strapi.plugin('email').service('email').send({
+      to,
+      from: `${template.from_name} <${fromAddress()}>`,
+      replyTo: replyTo(),
+      subject,
+      text,
+      html: tracking ? tracking.html : textToHtml(text),
+      headers: {
+        'List-Unsubscribe': `<${link}>, <mailto:${replyTo()}?subject=uitschrijven>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    });
+    await tracking?.done(true);
+  } catch (error: any) {
+    await tracking?.done(false, error?.message);
+    throw error;
+  }
   return { subject, text };
 };
 
@@ -334,7 +343,8 @@ export const queueMails = async (strapi: Core.Strapi, documentIds: string[], kin
         const fresh = await strapi.db.query(PROSPECT).findOne({ where: { id: p.id } });
         const reason = fresh ? skipReason(fresh, kind) : 'verwijderd';
         if (reason) continue;
-        await sendOne(strapi, template, fresh, kind, fresh.email);
+        if (await isAddressSuppressed(strapi, fresh.email, 'prospects')) continue;
+        await sendOne(strapi, template, fresh, kind, fresh.email, true);
         await strapi.documents(PROSPECT).update({
           documentId: fresh.documentId,
           data: {

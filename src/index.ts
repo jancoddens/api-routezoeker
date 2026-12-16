@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
 import { registerCrmRoutes } from './utils/crm';
+import { startScheduler } from './utils/crm-mailer';
 import { buildRouteAutofill } from './utils/gpx-autofill';
 import { getGpxCheckReport, rebuildRouteGpx, recheckRoute, startGpxCheck } from './utils/gpx-check';
 import { ensurePartnerInviteCodes } from './utils/partner-invite';
@@ -265,6 +266,8 @@ export default {
     await ensurePartnerInviteCodes(strapi);
     await ensureProspectSetup(strapi);
     await ensureInvoiceSetup(strapi);
+    // CRM-mails: geplande mails versturen en onderbroken verzendingen hervatten.
+    startScheduler(strapi);
 
     const autofillUpdatesInFlight = new Set<number>();
 

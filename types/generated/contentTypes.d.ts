@@ -956,6 +956,64 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCrmMailCrmMail extends Struct.CollectionTypeSchema {
+  collectionName: 'crm_mails';
+  info: {
+    description: 'Mails uit het CRM (losse mail, maandmail partners, nieuwsbrief, prospectmail). Beheer via CRM > Mails.';
+    displayName: 'CRM-mail';
+    pluralName: 'crm-mails';
+    singularName: 'crm-mail';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    audience: Schema.Attribute.JSON;
+    blocks: Schema.Attribute.JSON;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    kind: Schema.Attribute.Enumeration<
+      ['losse', 'maandmail', 'nieuwsbrief', 'prospect']
+    > &
+      Schema.Attribute.DefaultTo<'losse'>;
+    links: Schema.Attribute.JSON;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::crm-mail.crm-mail'
+    > &
+      Schema.Attribute.Private;
+    log: Schema.Attribute.Text;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    scheduled_at: Schema.Attribute.DateTime;
+    sender: Schema.Attribute.String;
+    sent_at: Schema.Attribute.DateTime;
+    started_at: Schema.Attribute.DateTime;
+    stats: Schema.Attribute.JSON;
+    status: Schema.Attribute.Enumeration<
+      ['concept', 'gepland', 'bezig', 'verstuurd', 'gestopt']
+    > &
+      Schema.Attribute.DefaultTo<'concept'>;
+    subject: Schema.Attribute.String;
+    test_hash: Schema.Attribute.String;
+    test_sent_at: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    utm_campaign: Schema.Attribute.String;
+  };
+}
+
 export interface ApiCrmNoteCrmNote extends Struct.CollectionTypeSchema {
   collectionName: 'crm_notes';
   info: {
@@ -995,6 +1053,111 @@ export interface ApiCrmNoteCrmNote extends Struct.CollectionTypeSchema {
     target_type: Schema.Attribute.Enumeration<['partner', 'prospect']> &
       Schema.Attribute.Required;
     text: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCrmRecipientCrmRecipient
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'crm_recipients';
+  info: {
+    description: 'E\u00E9n ontvanger van een CRM-mail, met opens en kliks (tracking via api.routezoeker.com/api/m/...).';
+    displayName: 'CRM-ontvanger';
+    pluralName: 'crm-recipients';
+    singularName: 'crm-recipient';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    click_count: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    clicks: Schema.Attribute.JSON;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.String & Schema.Attribute.Required;
+    first_click_at: Schema.Attribute.DateTime;
+    first_open_at: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::crm-recipient.crm-recipient'
+    > &
+      Schema.Attribute.Private;
+    mail_id: Schema.Attribute.Integer & Schema.Attribute.Required;
+    name: Schema.Attribute.String;
+    open_count: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    reason: Schema.Attribute.String;
+    sent_at: Schema.Attribute.DateTime;
+    status: Schema.Attribute.Enumeration<
+      ['wacht', 'verstuurd', 'mislukt', 'overgeslagen']
+    > &
+      Schema.Attribute.DefaultTo<'wacht'>;
+    target_id: Schema.Attribute.String;
+    target_type: Schema.Attribute.Enumeration<
+      ['partner', 'prospect', 'abonnee', 'adres']
+    >;
+    token: Schema.Attribute.String & Schema.Attribute.Unique;
+    unsubscribed_at: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCrmSuppressionCrmSuppression
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'crm_suppressions';
+  info: {
+    description: 'Adressen die geen (bepaalde) CRM-mails meer krijgen: afgemeld, bounce, spamklacht of handmatig.';
+    displayName: 'CRM-afmelding';
+    pluralName: 'crm-suppressions';
+    singularName: 'crm-suppression';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::crm-suppression.crm-suppression'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    note: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    reason: Schema.Attribute.Enumeration<
+      ['afgemeld', 'bounce', 'spamklacht', 'handmatig']
+    > &
+      Schema.Attribute.DefaultTo<'afgemeld'>;
+    scope: Schema.Attribute.Enumeration<
+      ['alles', 'prospects', 'partners', 'nieuwsbrief']
+    > &
+      Schema.Attribute.DefaultTo<'alles'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1420,6 +1583,8 @@ export interface ApiNewsletterSubscriptionNewsletterSubscription
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
+    interest: Schema.Attribute.Enumeration<['beide', 'wandelen', 'fietsen']> &
+      Schema.Attribute.DefaultTo<'beide'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -3838,7 +4003,10 @@ declare module '@strapi/strapi' {
       'api::blog-post.blog-post': ApiBlogPostBlogPost;
       'api::city.city': ApiCityCity;
       'api::country.country': ApiCountryCountry;
+      'api::crm-mail.crm-mail': ApiCrmMailCrmMail;
       'api::crm-note.crm-note': ApiCrmNoteCrmNote;
+      'api::crm-recipient.crm-recipient': ApiCrmRecipientCrmRecipient;
+      'api::crm-suppression.crm-suppression': ApiCrmSuppressionCrmSuppression;
       'api::crm-task.crm-task': ApiCrmTaskCrmTask;
       'api::faq-category.faq-category': ApiFaqCategoryFaqCategory;
       'api::faq.faq': ApiFaqFaq;

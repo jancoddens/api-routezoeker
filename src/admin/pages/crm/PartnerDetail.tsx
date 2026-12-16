@@ -39,6 +39,7 @@ type Detail = {
   page: { score: number; todos: { key: string; title: string; text: string; ok: boolean }[] };
   invoices: { id: number; number: number; status: string; date: string; total: number; overdue: boolean; toBook: boolean; octopus: string | null }[];
   notes: { id: number; kind: string; text: string; author: string | null; date: string }[];
+  mails: { id: number; mailId: number; subject: string; sentAt: string | null; status: string; opens: number; clicks: string[] }[];
   stats: {
     available: boolean;
     reason?: string;
@@ -177,6 +178,9 @@ const PartnerDetailPage = () => {
                 Bewerk gegevens
               </Button>
             ) : null}
+            <Button variant="secondary" onClick={() => navigate(`/crm/mails/nieuw?partner=${documentId}`)}>
+              Mail sturen
+            </Button>
             <Button onClick={() => navigate(`/crm/facturen/nieuw?partner=${documentId}`)}>Losse proforma</Button>
           </Flex>
         }
@@ -207,6 +211,28 @@ const PartnerDetailPage = () => {
                   </Flex>
                 ))}
               </Section>
+              {data.mails.length ? (
+                <Section title="Mails">
+                  {data.mails.map((m) => (
+                    <Flex
+                      key={m.id}
+                      gap={3}
+                      paddingTop={2}
+                      paddingBottom={2}
+                      style={{ borderTop: '1px solid #eaeaef', cursor: 'pointer' }}
+                      onClick={() => navigate(`/crm/mails/${m.mailId}/resultaat`)}
+                    >
+                      <Typography variant="pi" textColor="neutral600" style={{ width: 90, flexShrink: 0 }}>
+                        {longDate(m.sentAt)}
+                      </Typography>
+                      <Typography style={{ flex: 1 }}>{m.subject}</Typography>
+                      <Typography variant="pi" textColor={m.clicks.length ? 'success600' : 'neutral600'}>
+                        {m.status !== 'verstuurd' ? m.status : m.clicks.length ? `klikte op ${m.clicks.join(', ')}` : m.opens ? `geopend ${m.opens}×` : 'niet geopend'}
+                      </Typography>
+                    </Flex>
+                  ))}
+                </Section>
+              ) : null}
               <Section title="Tijdlijn en notities">
                 <Flex gap={2} alignItems="flex-end" paddingBottom={3}>
                   <Box style={{ flex: 1 }}>

@@ -182,6 +182,9 @@ const ProspectsPage = () => {
             <Button size="S" disabled={!allFollow || chosen.length > MAX} onClick={() => setConfirm('followup')}>
               Verstuur opvolgmail
             </Button>
+            <Button size="S" variant="secondary" disabled={chosen.length > MAX} onClick={() => navigate('/crm/mails/nieuw', { state: { prospectIds: chosen.map((c) => c.documentId) } })}>
+              Eigen mail opstellen
+            </Button>
             <Button size="S" variant="secondary" disabled={chosen.length !== 1} onClick={test}>
               Testmail naar mij
             </Button>

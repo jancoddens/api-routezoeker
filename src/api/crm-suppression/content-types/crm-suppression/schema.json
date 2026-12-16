@@ -1,0 +1,19 @@
+{
+  "kind": "collectionType",
+  "collectionName": "crm_suppressions",
+  "info": {
+    "singularName": "crm-suppression",
+    "pluralName": "crm-suppressions",
+    "displayName": "CRM-afmelding",
+    "description": "Adressen die geen (bepaalde) CRM-mails meer krijgen: afgemeld, bounce, spamklacht of handmatig."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": { "content-manager": { "visible": false }, "content-type-builder": { "visible": false } },
+  "attributes": {
+    "email": { "type": "string", "required": true },
+    "reason": { "type": "enumeration", "enum": ["afgemeld", "bounce", "spamklacht", "handmatig"], "default": "afgemeld" },
+    "scope": { "type": "enumeration", "enum": ["alles", "prospects", "partners", "nieuwsbrief"], "default": "alles" },
+    "name": { "type": "string" },
+    "note": { "type": "string" }
+  }
+}

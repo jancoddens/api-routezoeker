@@ -10,13 +10,13 @@ export const DEFAULT_CRM_SETTINGS = {
   mailEnabled: true,
   senders: {
     partners: 'Jan van Routezoeker <info@routezoeker.com>',
-    newsletter: 'Routezoeker <nieuws@routezoeker.com>',
+    newsletter: 'Routezoeker <info@routezoeker.com>',
   },
   replyTo: 'info@routezoeker.com',
   testEmail: '',
   limits: {
     prospectsPerDay: 25,
-    perRun: 250,
+    perRun: 2500,
     secondsBetween: 3,
   },
   checks: {

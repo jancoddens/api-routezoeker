@@ -1,6 +1,22 @@
 import type { Core } from '@strapi/strapi';
 
 import { addNote, createFreeInvoice, deleteNote, getCrmPartner, listCrmPartners } from './crm-partners';
+import {
+  addSuppression,
+  deleteMail,
+  dryRun,
+  duplicateMail,
+  getMail,
+  getResult,
+  listMails,
+  listSuppressions,
+  preview,
+  removeSuppression,
+  saveMail,
+  sendTest,
+  startSend,
+  stopSend,
+} from './crm-mailer';
 import { getProspect, getProspectBoard, updateProspects } from './crm-prospects';
 import { getCrmSettings, saveCrmSettings } from './crm-settings';
 import { getGpxCheckReport } from './gpx-check';
@@ -380,6 +396,45 @@ export const registerCrmRoutes = (strapi: Core.Strapi) => {
       { method: 'GET', path: '/prospects', handler: guard((ctx) => getProspectBoard(strapi, ctx.query || {})), config },
       { method: 'GET', path: '/prospects/:documentId', handler: guard((ctx) => getProspect(strapi, String(ctx.params.documentId))), config },
       { method: 'PUT', path: '/prospects', handler: guard((ctx) => updateProspects(strapi, ctx.request.body || {})), config },
+      { method: 'GET', path: '/mails', handler: guard(() => listMails(strapi)), config },
+      { method: 'POST', path: '/mails', handler: guard((ctx) => saveMail(strapi, null, ctx.request.body || {})), config },
+      { method: 'GET', path: '/mails/:id', handler: guard((ctx) => getMail(strapi, Number(ctx.params.id))), config },
+      { method: 'PUT', path: '/mails/:id', handler: guard((ctx) => saveMail(strapi, Number(ctx.params.id), ctx.request.body || {})), config },
+      { method: 'DELETE', path: '/mails/:id', handler: guard((ctx) => deleteMail(strapi, Number(ctx.params.id))), config },
+      { method: 'POST', path: '/mails/:id/duplicate', handler: guard((ctx) => duplicateMail(strapi, Number(ctx.params.id))), config },
+      { method: 'GET', path: '/mails/:id/dry', handler: guard((ctx) => dryRun(strapi, Number(ctx.params.id))), config },
+      { method: 'GET', path: '/mails/:id/preview', handler: guard((ctx) => preview(strapi, Number(ctx.params.id), Number(ctx.query?.index) || 0)), config },
+      { method: 'POST', path: '/mails/:id/test', handler: guard((ctx) => sendTest(strapi, Number(ctx.params.id), ctx.state?.user?.email)), config },
+      { method: 'POST', path: '/mails/:id/send', handler: guard((ctx) => startSend(strapi, Number(ctx.params.id), ctx.request.body || {})), config },
+      { method: 'POST', path: '/mails/:id/stop', handler: guard((ctx) => stopSend(strapi, Number(ctx.params.id))), config },
+      { method: 'GET', path: '/mails/:id/result', handler: guard((ctx) => getResult(strapi, Number(ctx.params.id))), config },
+      { method: 'GET', path: '/suppressions', handler: guard(() => listSuppressions(strapi)), config },
+      {
+        method: 'POST',
+        path: '/suppressions',
+        handler: guard((ctx) => {
+          const b = ctx.request.body || {};
+          return addSuppression(strapi, { email: b.email, reason: 'handmatig', scope: ['prospects', 'partners', 'nieuwsbrief'].includes(b.scope) ? b.scope : 'alles', note: b.note });
+        }),
+        config,
+      },
+      { method: 'DELETE', path: '/suppressions/:id', handler: guard((ctx) => removeSuppression(strapi, Number(ctx.params.id))), config },
+      {
+        method: 'GET',
+        path: '/lookup/routes',
+        handler: guard(async (ctx) => {
+          const q = String(ctx.query?.q || '').trim();
+          if (q.length < 2) return [];
+          const rows = await strapi.db.query('api::route.route').findMany({
+            where: { publishedAt: { $notNull: true }, $or: [{ title: { $containsi: q } }, { slug: { $containsi: q } }] },
+            select: ['documentId', 'title', 'slug'],
+            populate: { theme: { select: ['title'] } },
+            limit: 15,
+          });
+          return rows.map((r: any) => ({ documentId: r.documentId, title: r.title, theme: r.theme?.title || '' }));
+        }),
+        config,
+      },
       { method: 'GET', path: '/settings', handler: guard(() => getCrmSettings(strapi)), config },
       { method: 'PUT', path: '/settings', handler: guard((ctx) => saveCrmSettings(strapi, ctx.request.body || {})), config },
     ],

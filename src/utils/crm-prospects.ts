@@ -1,5 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
+import { mailsFor, reactionsFor } from './crm-mailer';
+
 // CRM: prospects als bord (fases) en detail. Versturen gebeurt via prospect-mailer.ts.
 
 const PROSPECT = 'api::prospect.prospect';
@@ -59,7 +61,8 @@ export const getProspectBoard = async (strapi: Core.Strapi, q: any) => {
           limit,
         }),
       ]);
-      return { stage, count, items };
+      const reactions = stage === 'nieuw' ? new Map() : await reactionsFor(strapi, items.map((i: any) => i.documentId));
+      return { stage, count, items: items.map((i: any) => ({ ...i, reaction: reactions.get(i.documentId) || null })) };
     }),
   );
   const [provinces, types] = await Promise.all([
@@ -93,6 +96,7 @@ export const getProspect = async (strapi: Core.Strapi, documentId: string) => {
   return {
     prospect: { ...prospect, editUrl: `/content-manager/collection-types/${PROSPECT}/${documentId}` },
     notes: notes.map((n: any) => ({ id: n.id, kind: n.kind, text: n.text, author: n.author, date: n.createdAt })),
+    mails: await mailsFor(strapi, 'prospect', documentId),
   };
 };
 

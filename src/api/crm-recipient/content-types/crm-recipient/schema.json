@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "crm_recipients",
+  "info": {
+    "singularName": "crm-recipient",
+    "pluralName": "crm-recipients",
+    "displayName": "CRM-ontvanger",
+    "description": "Eén ontvanger van een CRM-mail, met opens en kliks (tracking via api.routezoeker.com/api/m/...)."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": { "content-manager": { "visible": false }, "content-type-builder": { "visible": false } },
+  "attributes": {
+    "mail_id": { "type": "integer", "required": true },
+    "email": { "type": "string", "required": true },
+    "name": { "type": "string" },
+    "target_type": { "type": "enumeration", "enum": ["partner", "prospect", "abonnee", "adres"] },
+    "target_id": { "type": "string" },
+    "token": { "type": "string", "unique": true },
+    "status": { "type": "enumeration", "enum": ["wacht", "verstuurd", "mislukt", "overgeslagen"], "default": "wacht" },
+    "reason": { "type": "string" },
+    "sent_at": { "type": "datetime" },
+    "open_count": { "type": "integer", "default": 0 },
+    "first_open_at": { "type": "datetime" },
+    "click_count": { "type": "integer", "default": 0 },
+    "first_click_at": { "type": "datetime" },
+    "clicks": { "type": "json" },
+    "unsubscribed_at": { "type": "datetime" }
+  }
+}

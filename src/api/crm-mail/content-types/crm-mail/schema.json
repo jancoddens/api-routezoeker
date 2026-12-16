@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "crm_mails",
+  "info": {
+    "singularName": "crm-mail",
+    "pluralName": "crm-mails",
+    "displayName": "CRM-mail",
+    "description": "Mails uit het CRM (losse mail, maandmail partners, nieuwsbrief, prospectmail). Beheer via CRM > Mails."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": { "content-manager": { "visible": false }, "content-type-builder": { "visible": false } },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "kind": { "type": "enumeration", "enum": ["losse", "maandmail", "nieuwsbrief", "prospect"], "default": "losse" },
+    "status": { "type": "enumeration", "enum": ["concept", "gepland", "bezig", "verstuurd", "gestopt"], "default": "concept" },
+    "subject": { "type": "string" },
+    "sender": { "type": "string" },
+    "blocks": { "type": "json" },
+    "audience": { "type": "json" },
+    "utm_campaign": { "type": "string" },
+    "links": { "type": "json" },
+    "scheduled_at": { "type": "datetime" },
+    "started_at": { "type": "datetime" },
+    "sent_at": { "type": "datetime" },
+    "test_hash": { "type": "string" },
+    "test_sent_at": { "type": "datetime" },
+    "stats": { "type": "json" },
+    "log": { "type": "text" }
+  }
+}

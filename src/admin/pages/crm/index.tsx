@@ -13,12 +13,16 @@ const Tasks = React.lazy(() => import('./Tasks'));
 const Invoices = React.lazy(() => import('../Invoices'));
 const Transactions = React.lazy(() => import('../Transactions'));
 const GpxCheck = React.lazy(() => import('../GpxCheck'));
-const Soon = React.lazy(() => import('./Soon'));
 const Partners = React.lazy(() => import('./Partners'));
 const PartnerDetail = React.lazy(() => import('./PartnerDetail'));
 const FreeInvoice = React.lazy(() => import('./FreeInvoice'));
 const Prospects = React.lazy(() => import('./Prospects'));
 const ProspectDetail = React.lazy(() => import('./ProspectDetail'));
+const Mails = React.lazy(() => import('./Mails'));
+const MailEditor = React.lazy(() => import('./MailEditor'));
+const MailResult = React.lazy(() => import('./MailResult'));
+const Suppressions = React.lazy(() => import('./Suppressions'));
+const Settings = React.lazy(() => import('./Settings'));
 
 type Counts = { tasks: number; toBook: number; partners: number };
 
@@ -89,8 +93,11 @@ const CrmApp = () => {
           <Route path="facturen/nieuw" element={<FreeInvoice />} />
           <Route path="prospects" element={<Prospects />} />
           <Route path="prospects/:documentId" element={<ProspectDetail />} />
-          <Route path="mails/*" element={<Soon title="Mails" />} />
-          <Route path="instellingen" element={<Soon title="Instellingen" />} />
+          <Route path="mails" element={<Mails />} />
+          <Route path="mails/afmeldingen" element={<Suppressions />} />
+          <Route path="mails/:id" element={<MailEditor />} />
+          <Route path="mails/:id/resultaat" element={<MailResult />} />
+          <Route path="instellingen" element={<Settings />} />
           <Route path="*" element={<Navigate to="/crm" replace />} />
         </Routes>
       </React.Suspense>

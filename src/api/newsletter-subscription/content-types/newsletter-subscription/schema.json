@@ -67,6 +67,15 @@
     },
     "unsubscribed_at": {
       "type": "datetime"
+    },
+    "interest": {
+      "type": "enumeration",
+      "enum": [
+        "beide",
+        "wandelen",
+        "fietsen"
+      ],
+      "default": "beide"
     }
   }
 }

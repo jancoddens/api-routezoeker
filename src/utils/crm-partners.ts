@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 
+import { mailsFor } from './crm-mailer';
 import { getCrmSettings, type CrmSettings, type PageCheck } from './crm-settings';
 import { computeTotals, getOverview as getInvoicingOverview, getSettings as getInvoiceSettings, invoiceLines } from './partner-invoicing';
 
@@ -245,6 +246,7 @@ export const getCrmPartner = async (strapi: Core.Strapi, documentId: string) => 
     })),
     notes: notes.map((n: any) => ({ id: n.id, kind: n.kind, text: n.text, author: n.author, date: n.createdAt })),
     stats,
+    mails: await mailsFor(strapi, 'partner', documentId),
   };
 };
 
