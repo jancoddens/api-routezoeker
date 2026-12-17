@@ -509,7 +509,7 @@ const buildRouteNodes = (
   trackCoordinates?: Array<[number, number] | [number, number, number]>
 ): RouteNode[] => {
   let cumulativeDistanceKm = 0;
-  if (!cumulativeDistancesFromRoute) {
+  if (!cumulativeDistancesFromRoute || cumulativeDistancesFromRoute.length !== nodes.length) {
     cumulativeDistancesFromRoute = alongTrackDistances(nodes, trackCoordinates);
   }
 
