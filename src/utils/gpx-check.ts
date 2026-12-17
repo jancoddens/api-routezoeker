@@ -60,6 +60,12 @@ export type GpxCheckReport = {
   results: GpxCheckResult[];
 };
 
+// Netwerkroute die zo ver afwijkt dat de knooppunten zelf niet kloppen: niet herbouwen.
+const IMPLAUSIBLE_PCT = 50;
+const IMPLAUSIBLE_M = 2000;
+const implausible = (networkKm: number, referenceKm: number) =>
+  referenceKm > 0 && (networkKm > referenceKm * 1.5 + 2 || networkKm < referenceKm * 0.6);
+
 // Grenzen voor "afwijking".
 const MAX_DIFF_PCT = 7;
 const MAX_DEVIATION_M = 75;
@@ -81,6 +87,7 @@ type RouteRow = {
     longitude?: number | string | null;
   }> | null;
   route_start_locations?: Array<{
+    distance_km?: number | string | null;
     gpx_file?: { id: number; url?: string | null; name?: string | null } | null;
   }> | null;
 };
@@ -321,6 +328,18 @@ const checkRow = async (graph: PlannerGraph, index: ReturnType<typeof buildNodeI
   const back = deviationP95(network.line, track);
   base.deviationM = there === null || back === null ? null : Math.round(Math.max(there, back));
 
+  // De planner komt op een totaal andere route uit (bv. 374 km voor een route van 8 km): dan kloppen
+  // de knooppunten van de route niet (verkeerde nummers of locaties). Herbouwen zou een foute GPX geven.
+  if (Math.abs(base.diffPct) > IMPLAUSIBLE_PCT || (base.deviationM ?? 0) > IMPLAUSIBLE_M) {
+    base.status = 'fout';
+    base.reasons.push(
+      `Via deze knooppunten komt de planner op ${base.networkKm} km uit, de GPX is ${base.gpxKm} km. De knooppunten van de route kloppen waarschijnlijk niet.`,
+    );
+    base.advice =
+      'Niet herbouwen: dat zou een verkeerde GPX geven. Open de route in Strapi en kijk bij Knooppunten de nummers, volgorde en locaties na (staat er een knooppunt van een ander netwerk of een andere gemeente tussen?). Daarna opnieuw checken.';
+    return base;
+  }
+
   if (Math.abs(base.diffPct) > MAX_DIFF_PCT) {
     base.reasons.push(`Lengte wijkt ${base.diffPct > 0 ? '+' : ''}${base.diffPct}% af (GPX ${base.gpxKm} km, netwerk ${base.networkKm} km)`);
   }
@@ -472,6 +491,13 @@ export const rebuildRouteGpx = async (
   if (network.missing.length) throw new Error(`Knooppunten niet in het netwerk: ${network.missing.join(', ')}`);
   if (network.broken.length) throw new Error(`Geen verbinding: ${network.broken.join('; ')}`);
   if (network.line.length < 2) throw new Error('Geen route via het netwerk');
+  // Veiligheid: nooit een GPX maken die totaal anders is dan de huidige route.
+  const currentKm = Number(row.route_start_locations?.[0]?.distance_km) || 0;
+  if (implausible(network.km, currentKm)) {
+    throw new Error(
+      `Niet herbouwd: via de knooppunten wordt het ${Math.round(network.km * 10) / 10} km, de route is nu ${currentKm} km. Kijk eerst de knooppunten na.`,
+    );
+  }
 
   const title = row.title || 'Route';
   const xml = buildGpxXml(graph, title, routeHref(row), network);
