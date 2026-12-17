@@ -444,11 +444,74 @@ const parseNodeSequence = (
   };
 };
 
+/**
+ * Afstand langs het GPX-spoor tot elk knooppunt (km), in looprichting.
+ * Per knooppunt zoeken we vanaf de vorige positie verder op het spoor naar de
+ * eerste passage binnen 75 m en nemen daar het dichtste punt. Zo kloppen ook
+ * lussen (start = eind) en knooppunten die twee keer gepasseerd worden.
+ */
+const alongTrackDistances = (
+  nodes: MatchedRouteNode[],
+  coordinates: Array<[number, number] | [number, number, number]> | undefined
+): number[] | undefined => {
+  if (!coordinates || coordinates.length < 2 || nodes.length === 0) return undefined;
+  const cumulative: number[] = [0];
+  for (let i = 1; i < coordinates.length; i++) {
+    cumulative.push(
+      cumulative[i - 1] +
+        distanceBetweenCoordinatePairsMeters(
+          { latitude: coordinates[i - 1][1], longitude: coordinates[i - 1][0] },
+          { latitude: coordinates[i][1], longitude: coordinates[i][0] }
+        ) /
+          1000
+    );
+  }
+  const NEAR_M = 75;
+  const out: number[] = [];
+  let from = 0;
+  for (let n = 0; n < nodes.length; n++) {
+    const node = nodes[n];
+    const isLast = n === nodes.length - 1;
+    let bestIndex = -1;
+    let bestDistance = Infinity;
+    let inRun = false;
+    let globalIndex = from;
+    let globalDistance = Infinity;
+    for (let i = from; i < coordinates.length; i++) {
+      const d = distanceBetweenCoordinatePairsMeters(
+        { latitude: node.latitude, longitude: node.longitude },
+        { latitude: coordinates[i][1], longitude: coordinates[i][0] }
+      );
+      if (d < globalDistance) {
+        globalDistance = d;
+        globalIndex = i;
+      }
+      if (d <= NEAR_M) {
+        inRun = true;
+        if (d < bestDistance || (isLast && d <= bestDistance)) {
+          bestDistance = d;
+          bestIndex = i;
+        }
+      } else if (inRun && !isLast) {
+        break;
+      }
+    }
+    const index = bestIndex >= 0 ? bestIndex : globalIndex;
+    out.push(cumulative[index]);
+    from = index;
+  }
+  return out;
+};
+
 const buildRouteNodes = (
   nodes: MatchedRouteNode[],
-  cumulativeDistancesFromRoute?: number[]
+  cumulativeDistancesFromRoute?: number[],
+  trackCoordinates?: Array<[number, number] | [number, number, number]>
 ): RouteNode[] => {
   let cumulativeDistanceKm = 0;
+  if (!cumulativeDistancesFromRoute) {
+    cumulativeDistancesFromRoute = alongTrackDistances(nodes, trackCoordinates);
+  }
 
   return nodes.map((node, index) => {
     const previousNode = index > 0 ? nodes[index - 1] : null;
@@ -633,7 +696,7 @@ const findMatchedRouteNodes = async (
   const routeCumulativeDistances =
     nodeNumbers.length === matchedNodes.length ? cumulativeDistances : undefined;
 
-  return buildRouteNodes(matchedNodes, routeCumulativeDistances);
+  return buildRouteNodes(matchedNodes, routeCumulativeDistances, parsed.routeGeometry.coordinates);
 };
 
 const findRouteNodesFromWaypoints = async (
@@ -764,7 +827,7 @@ const findRouteNodesFromWaypoints = async (
       ? cumulativeDistances
       : undefined;
 
-  return buildRouteNodes(routeNodes, routeCumulativeDistances);
+  return buildRouteNodes(routeNodes, routeCumulativeDistances, parsed.routeGeometry.coordinates);
 };
 
 const distanceBetweenPointsKm = (from: GpxPoint, to: GpxPoint) => {
