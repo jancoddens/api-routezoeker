@@ -1033,6 +1033,9 @@ export const buildRouteAutofill = async (route: RouteEntity, strapi: Core.Strapi
       elevation_loss: parsed.elevationLoss ?? startLocation.elevation_loss ?? null,
       route_geometry: parsed.routeGeometry,
       elevation_profile: parsed.elevationProfile,
+      // Nieuwe GPX = ander spoor: verhard-percentage leegmaken, de site
+      // berekent het opnieuw via OpenStreetMap bij het eerste bezoek.
+      surface_percentage_hard: null,
       read_out_gpx: false,
     });
   }
