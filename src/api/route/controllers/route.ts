@@ -123,6 +123,20 @@ export default factories.createCoreController('api::route.route', ({ strapi }) =
       return ctx.badRequest('Deze GPX hoort niet bij de eerste startlocatie van de route');
     }
 
+    // Het percentage wordt rechtstreeks op de component-rij gezet, dus Strapi
+    // stuurt zelf geen webhook. Zonder webhook blijven de Next-cache én de
+    // Cloudflare-kopie van de routepagina "Onbekend" tonen. Daarom zelf het
+    // gewone entry.update-event uitsturen: de webhook "Revalidate cache" ververst
+    // dan de routepagina en purget Cloudflare, net als bij publiceren.
+    if (updated > 0) {
+      const slug = versions.find((version) => version.slug)?.slug ?? null;
+      strapi.eventHub.emit('entry.update', {
+        model: 'route',
+        uid: 'api::route.route',
+        entry: { documentId, slug },
+      });
+    }
+
     // slug terug, zodat de front de pagina meteen kan laten verversen.
     ctx.body = { ok: true, updated, slug: versions.find((version) => version.slug)?.slug ?? null };
   },
