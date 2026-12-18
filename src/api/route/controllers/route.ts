@@ -89,7 +89,7 @@ export default factories.createCoreController('api::route.route', ({ strapi }) =
     const versions = (await strapi.db.query('api::route.route').findMany({
       where: { documentId },
       populate: { route_start_locations: { populate: { gpx_file: true } } },
-    })) as Array<{ id: number; locale?: string; route_start_locations?: StartLocation[] }>;
+    })) as Array<{ id: number; locale?: string; slug?: string | null; route_start_locations?: StartLocation[] }>;
 
     if (!versions.length) {
       return ctx.notFound('Route niet gevonden');
@@ -123,6 +123,7 @@ export default factories.createCoreController('api::route.route', ({ strapi }) =
       return ctx.badRequest('Deze GPX hoort niet bij de eerste startlocatie van de route');
     }
 
-    ctx.body = { ok: true, updated };
+    // slug terug, zodat de front de pagina meteen kan laten verversen.
+    ctx.body = { ok: true, updated, slug: versions.find((version) => version.slug)?.slug ?? null };
   },
 }));
