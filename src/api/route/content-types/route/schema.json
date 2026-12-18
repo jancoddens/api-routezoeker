@@ -282,6 +282,15 @@
         }
       }
     },
+    "skip_gpx_check": {
+      "type": "boolean",
+      "default": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "view_count": {
       "type": "integer",
       "pluginOptions": {

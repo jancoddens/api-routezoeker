@@ -79,6 +79,7 @@ type RouteRow = {
   title?: string | null;
   slug?: string | null;
   knooppunten?: string | null;
+  skip_gpx_check?: boolean | null;
   theme?: { slug?: string | null } | null;
   route_nodes?: Array<{
     node_number?: string | null;
@@ -362,13 +363,17 @@ const loadRows = async (strapi: Core.Strapi, where: Record<string, unknown> = {}
   for (let offset = 0; ; offset += 200) {
     const batch = (await strapi.db.query('api::route.route').findMany({
       where: { publishedAt: { $notNull: true }, ...where },
-      select: ['id', 'documentId', 'locale', 'title', 'slug', 'knooppunten'],
+      select: ['id', 'documentId', 'locale', 'title', 'slug', 'knooppunten', 'skip_gpx_check'],
       populate: ROUTE_POPULATE,
       orderBy: { id: 'asc' },
       offset,
       limit: 200,
     })) as RouteRow[];
-    rows.push(...batch.filter((row) => row.slug && (row.route_nodes?.length ?? 0) >= 2));
+    // Routes met "skip_gpx_check" (bv. routes die bewust van het netwerk afwijken,
+    // zoals een hoevetocht of een stadswandeling over de wallen) niet controleren.
+    rows.push(
+      ...batch.filter((row) => row.slug && !row.skip_gpx_check && (row.route_nodes?.length ?? 0) >= 2)
+    );
     if (batch.length < 200) break;
   }
   return rows;
