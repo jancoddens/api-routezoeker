@@ -599,8 +599,10 @@ out tags geom;`,
 
     // 5. Verwijderen wat niet meer in de bron staat.
     const sourceConnectionIds = new Set(sourceConnections.map((connection) => connection.externalId));
-    // Records uit andere bronnen (bv. OpenStreetMap, "osm:...") blijven onaangeroerd.
-    const isOtherSource = (row) => /^osm:/.test(String(row.external_id || ''));
+    // Records uit andere bronnen (bv. OpenStreetMap, "osm:...") en zelf
+    // toegevoegde verbindingen ("manueel-...", bv. een stuk dat nog ontbreekt in
+    // de open data) blijven onaangeroerd.
+    const isOtherSource = (row) => /^(osm:|manueel-)/.test(String(row.external_id || ''));
     const staleConnections = existingConnections.filter(
       (row) => !isOtherSource(row) && (!row.external_id || !sourceConnectionIds.has(String(row.external_id)))
     );
