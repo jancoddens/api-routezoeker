@@ -62,6 +62,7 @@ type Invoice = {
   sentTo?: string;
   paidAt?: string;
   reminders: number;
+  lastReminderAt?: string | null;
   octopus?: string;
   overdue?: boolean;
   toBook?: boolean;
@@ -411,7 +412,14 @@ const InvoicesPage = () => {
                     <Td>
                       <Flex gap={1}>
                         <StatusBadge status={i.status} />
-                        {i.reminders > 0 && <Badge>{i.reminders}× herinnerd</Badge>}
+                        {i.reminders > 0 && (
+                          <Badge title={i.lastReminderAt ? `Laatste herinnering: ${new Date(i.lastReminderAt).toLocaleString('nl-BE', { dateStyle: 'long', timeStyle: 'short' })}` : undefined}>
+                            {i.reminders}× herinnerd
+                            {i.lastReminderAt
+                              ? ` · ${new Date(i.lastReminderAt).toLocaleDateString('nl-BE', { day: 'numeric', month: 'short' })}`
+                              : ''}
+                          </Badge>
+                        )}
                         {i.toBook && (
                           <Badge backgroundColor="warning100" textColor="warning700">Te boeken in Octopus</Badge>
                         )}

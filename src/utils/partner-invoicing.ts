@@ -280,6 +280,7 @@ export const getOverview = async (strapi: Core.Strapi) => {
       email: i.billing_email,
       paidAt: i.paid_at,
       reminders: i.reminder_count || 0,
+      lastReminderAt: i.last_reminder_at || null,
       octopus: i.octopus_number,
       overdue: i.status_invoice === 'verstuurd' && i.due_date && String(i.due_date) < today(),
       // Betaald maar nog geen officiële factuur in Octopus.
