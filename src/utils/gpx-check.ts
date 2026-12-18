@@ -23,6 +23,7 @@ import {
   modeFromThemeSlug,
   nearestNode,
   plannerPath,
+  shortestPath,
   stepCoords,
   type PlannerGraph,
   type PlannerMode,
@@ -193,6 +194,22 @@ const routeNumbers = (row: RouteRow) =>
     }))
     .filter((node) => Number.isFinite(node.lat) && Number.isFinite(node.lng) && (node.lat !== 0 || node.lng !== 0));
 
+/**
+ * Stuk tussen twee knooppunten van de route. De planner verkiest een
+ * rechtstreekse verbinding (zonder genummerd knooppunt ertussen), zelfs als
+ * die tot 4x langer is. Voor de check en de herbouw is dat te ruim: ligt er
+ * onderweg toevallig een ander genummerd knooppunt (bv. een tweede 91 van een
+ * ander netwerk), dan maakte de planner een grote omweg. Is de rechtstreekse
+ * verbinding meer dan 25% langer dan de kortste weg, dan nemen we de kortste.
+ */
+const checkLeg = (graph: PlannerGraph, fromId: number, toId: number, mode: PlannerMode): PlannerPath | null => {
+  const planned = plannerPath(graph, fromId, toId, mode);
+  if (!planned || fromId === toId) return planned;
+  const shortest = shortestPath(graph, fromId, toId, mode);
+  if (shortest && planned.km > shortest.km * 1.25) return shortest;
+  return planned;
+};
+
 const buildNetworkRoute = (graph: PlannerGraph, index: ReturnType<typeof buildNodeIndex>, row: RouteRow, mode: PlannerMode): NetworkRoute => {
   const points = routeNumbers(row);
   const waypointIds: number[] = [];
@@ -223,7 +240,7 @@ const buildNetworkRoute = (graph: PlannerGraph, index: ReturnType<typeof buildNo
   let km = 0;
   for (let i = 1; i < waypointIds.length; i++) {
     if (waypointIds[i] === waypointIds[i - 1]) continue;
-    const leg = plannerPath(graph, waypointIds[i - 1], waypointIds[i], mode);
+    const leg = checkLeg(graph, waypointIds[i - 1], waypointIds[i], mode);
     if (!leg) {
       broken.push(`${graph.nodes.get(waypointIds[i - 1])?.n} › ${graph.nodes.get(waypointIds[i])?.n}`);
       continue;
